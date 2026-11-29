@@ -19,6 +19,7 @@ const columns = [
   { label: "Afectados", render: (row) => displayValue(row.n_afectados) },
 ];
 
+// Cuenta cada accidente en su día UTC. Las filas pertenecen a la página cargada.
 function groupByDay(rows) {
   const counts = new Map();
   rows.forEach((row) => {

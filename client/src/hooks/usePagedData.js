@@ -3,6 +3,7 @@ import { getErrorMessage } from "../utils/errors";
 
 const PAGE_SIZE = 20;
 
+// Cada panel pasa su propia función de API y obtiene su propio estado de paginación.
 export default function usePagedData(fetchPage) {
   const [filters, setFilters] = useState({});
   const [page, setPage] = useState(1);
@@ -11,6 +12,7 @@ export default function usePagedData(fetchPage) {
   const [error, setError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
 
+  // El efecto carga datos al abrir el panel y al cambiar los filtros, la página o el reintento.
   useEffect(() => {
     const controller = new AbortController();
 
@@ -33,9 +35,11 @@ export default function usePagedData(fetchPage) {
     }
 
     loadPage();
+    // Esta limpieza cancela la petición antes de volver a ejecutar el efecto o al salir del panel.
     return () => controller.abort();
   }, [fetchPage, filters, page, retryCount]);
 
+  // La página anterior podría quedar fuera del nuevo conjunto de resultados.
   function applyFilters(nextFilters) {
     setPage(1);
     setFilters(nextFilters);

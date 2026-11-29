@@ -4,6 +4,7 @@ const http = axios.create({
     baseURL: `${import.meta.env.VITE_API_URL || ""}/api`,
 });
 
+// Antes de enviar cada petición, Axios añade el token si hay uno en sessionStorage.
 http.interceptors.request.use((config) => {
     const token = sessionStorage.getItem("authToken");
     if (token) config.headers.Authorization = `Bearer ${token}`;

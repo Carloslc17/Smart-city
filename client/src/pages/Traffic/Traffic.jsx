@@ -21,10 +21,12 @@ const columns = [
 ];
 
 export default function Traffic() {
+  // Estos estados guardan lo que se escribe. El hook recibe los filtros al pulsar Aplicar.
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [idelem, setIdelem] = useState("");
   const [tipoElem, setTipoElem] = useState("");
+  // Cambiar la métrica vuelve a dibujar el gráfico con las filas que ya se cargaron.
   const [metric, setMetric] = useState("intensidad");
   const data = usePagedData(getTraffic);
 

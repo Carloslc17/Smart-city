@@ -44,6 +44,7 @@ export default function AirQuality() {
     data.clearFilters();
   }
 
+  // El gráfico usa los filtros aplicados, que son los que corresponden a la consulta.
   const magnitudeSelected = data.filters.magnitud || data.filters.magnitud_cod !== undefined;
   const selectedStation = data.filters.estacion_id;
 

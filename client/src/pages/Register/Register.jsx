@@ -17,6 +17,7 @@ export default function Register() {
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
+  // Valida la contraseña en el navegador. Al servidor se envían nombre, correo y contraseña.
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");

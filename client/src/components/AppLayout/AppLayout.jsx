@@ -3,6 +3,7 @@ import { useAuth } from "../../hooks/useAuth";
 import Button from "../Button/Button";
 import styles from "./AppLayout.module.css";
 
+// Diseno principal de las paginas de la aplicacion. Contiene la barra de navegacion y el contenedor principal de contenido.
 export default function AppLayout() {
   const { user, logout } = useAuth();
   return (

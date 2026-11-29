@@ -8,6 +8,7 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(() => Boolean(sessionStorage.getItem("authToken")));
     const [initializationError, setInitializationError] = useState(null);
 
+    // Al montar la app, pide el usuario al servidor si hay un token guardado en esta pestaña.
     useEffect(() => {
         const token = sessionStorage.getItem("authToken");
         if (!token) return;
@@ -24,6 +25,7 @@ export const AuthProvider = ({ children }) => {
             .finally(() => setLoading(false));
     }, []);
 
+    // Escucha el aviso de Axios cuando una petición de datos devuelve un 401.
     useEffect(() => {
         const handleUnauthorized = () => {
             sessionStorage.removeItem("authToken");
@@ -58,6 +60,7 @@ export const AuthProvider = ({ children }) => {
         }
     }, []);
 
+    // El contexto comparte la sesión y sus acciones. useMemo conserva el objeto mientras no cambien.
     const value = useMemo(() => ({
         user,
         isAuthenticated: Boolean(user),

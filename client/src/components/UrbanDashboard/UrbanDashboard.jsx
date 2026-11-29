@@ -22,9 +22,11 @@ export function DateRangeFields({ from, to, onChange }) {
   );
 }
 
+// El panel de filtros es un formulario que delega la consulta al componente padre.
 export function FiltersPanel({ from, to, onDateChange, onApply, onClear, children }) {
   const [dateError, setDateError] = useState("");
 
+  // Evita que el navegador recargue la página y delega la consulta al panel tras validar.
   function submit(event) {
     event.preventDefault();
     if (from && to && from > to) {
@@ -56,6 +58,7 @@ export function FiltersPanel({ from, to, onDateChange, onApply, onClear, childre
   );
 }
 
+// Estado de la peticion. Muestra un mensaje de carga, de error o de ausencia de resultados.
 export function RequestStatus({ loading, error, hasRows, onRetry }) {
   if (loading) return <p className={styles.status} role="status">Cargando datos…</p>;
   if (error) {
@@ -70,6 +73,7 @@ export function RequestStatus({ loading, error, hasRows, onRetry }) {
   return null;
 }
 
+// La página indica, mediante column.render, qué valor de cada registro va en cada celda.
 export function ResultsTable({ columns, rows, loading, error }) {
   if (loading || error || rows.length === 0) return null;
 
@@ -93,6 +97,7 @@ export function ResultsTable({ columns, rows, loading, error }) {
   );
 }
 
+// Paginacion de resultados.
 export function Pagination({ pagination, loading, onPageChange }) {
   if (!pagination) return null;
 
@@ -117,6 +122,8 @@ export function Pagination({ pagination, loading, onPageChange }) {
   );
 }
 
+// Grafico de para visualizar datos de accidentalidad, trafico o aire. 
+// Muestra un gráfico de líneas o de barras según el parámetro kind.
 export function MetricChart({ title, rows, valueKey, kind = "line" }) {
   const values = rows.map((row) => {
     const value = row[valueKey];
@@ -135,6 +142,7 @@ export function MetricChart({ title, rows, valueKey, kind = "line" }) {
   const maxMeasured = Math.max(0, ...measured.map((item) => item.value));
   const maxValue = maxMeasured === minValue ? minValue + 1 : maxMeasured;
   const x = (index) => padding.left + (values.length < 2 ? chartWidth / 2 : (index / (values.length - 1)) * chartWidth);
+  // El SVG mide desde arriba, así que un valor más alto tiene una coordenada Y menor.
   const y = (value) => padding.top + ((maxValue - value) / (maxValue - minValue)) * chartHeight;
   const baseline = y(0);
   const linePath = values.reduce((path, item, index) => {

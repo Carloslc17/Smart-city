@@ -1,3 +1,4 @@
+// Convierte las fechas del formulario en límites UTC que incluyen el día final completo.
 export function toUtcDateFilters(from, to) {
   const filters = {};
   if (from) filters.desde = `${from}T00:00:00.000Z`;
