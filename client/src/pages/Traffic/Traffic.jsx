@@ -9,21 +9,21 @@ import {
 } from "../../components/UrbanDashboard/UrbanDashboard";
 import { getTraffic } from "../../api/urbanData.api";
 import usePagedData from "../../hooks/usePagedData";
-import { displayValue, formatDateTime, toUtcDateFilters } from "../../utils/dashboardDates";
+import { DEFAULT_FROM, DEFAULT_TO, displayValue, formatDateTime, toUtcDateFilters } from "../../utils/dashboardDates";
 
 const columns = [
   { label: "Fecha", render: (row) => formatDateTime(row.ts) },
-  { label: "Punto", render: (row) => displayValue(row.meta?.idelem) },
-  { label: "Tipo", render: (row) => displayValue(row.meta?.tipo_elem) },
-  { label: "Intensidad", render: (row) => displayValue(row.intensidad) },
-  { label: "Velocidad media", render: (row) => displayValue(row.vmed) },
-  { label: "Error", render: (row) => displayValue(row.error) },
+  { label: "ID del punto de medida", render: (row) => displayValue(row.meta?.idelem) },
+  { label: "Red de tráfico", render: (row) => displayValue(row.meta?.tipo_elem) },
+  { label: "Intensidad (veh/h)", render: (row) => displayValue(row.intensidad) },
+  { label: "Velocidad media (km/h)", render: (row) => displayValue(row.vmed) },
+  { label: "Código de calidad", render: (row) => displayValue(row.error) },
 ];
 
 export default function Traffic() {
   // Estos estados guardan lo que se escribe. El hook recibe los filtros al pulsar Aplicar.
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
+  const [from, setFrom] = useState(DEFAULT_FROM);
+  const [to, setTo] = useState(DEFAULT_TO);
   const [idelem, setIdelem] = useState("");
   const [tipoElem, setTipoElem] = useState("");
   // Cambiar la métrica vuelve a dibujar el gráfico con las filas que ya se cargaron.
@@ -51,7 +51,7 @@ export default function Traffic() {
     <section>
       <p className="eyebrow">Movilidad</p>
       <h2>Tráfico</h2>
-      <p>Consulta mediciones de tráfico por fecha y punto de medida.</p>
+      <p>Un punto de medida identifica el lugar donde se registra el tráfico. Su tipo indica si pertenece a la red urbana o a la M-30.</p>
 
       <FiltersPanel
         from={from}
@@ -70,7 +70,7 @@ export default function Traffic() {
           onChange={(event) => setIdelem(event.target.value)}
         />
         <FormField
-          label="Tipo de elemento"
+          label="Red de tráfico (tipo de punto)"
           placeholder="Ej. M30"
           value={tipoElem}
           onChange={(event) => setTipoElem(event.target.value)}

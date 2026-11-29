@@ -1,3 +1,6 @@
+export const DEFAULT_FROM = "2051-01-01";
+export const DEFAULT_TO = "2051-12-31";
+
 // Convierte las fechas del formulario en límites UTC que incluyen el día final completo.
 export function toUtcDateFilters(from, to) {
   const filters = {};

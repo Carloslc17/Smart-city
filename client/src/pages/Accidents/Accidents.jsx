@@ -9,7 +9,7 @@ import {
 } from "../../components/UrbanDashboard/UrbanDashboard";
 import { getAccidents } from "../../api/urbanData.api";
 import usePagedData from "../../hooks/usePagedData";
-import { displayValue, formatDateTime, toUtcDateFilters } from "../../utils/dashboardDates";
+import { DEFAULT_FROM, DEFAULT_TO, displayValue, formatDateTime, toUtcDateFilters } from "../../utils/dashboardDates";
 
 const columns = [
   { label: "Fecha", render: (row) => formatDateTime(row.fecha) },
@@ -35,8 +35,8 @@ function groupByDay(rows) {
 }
 
 export default function Accidents() {
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
+  const [from, setFrom] = useState(DEFAULT_FROM);
+  const [to, setTo] = useState(DEFAULT_TO);
   const [district, setDistrict] = useState("");
   const [districtCode, setDistrictCode] = useState("");
   const [accidentType, setAccidentType] = useState("");

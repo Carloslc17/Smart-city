@@ -9,7 +9,7 @@ import {
 } from "../../components/UrbanDashboard/UrbanDashboard";
 import { getAirQuality } from "../../api/urbanData.api";
 import usePagedData from "../../hooks/usePagedData";
-import { displayValue, formatDateTime, toUtcDateFilters } from "../../utils/dashboardDates";
+import { DEFAULT_FROM, DEFAULT_TO, displayValue, formatDateTime, toUtcDateFilters } from "../../utils/dashboardDates";
 
 const columns = [
   { label: "Fecha", render: (row) => formatDateTime(row.ts) },
@@ -19,8 +19,8 @@ const columns = [
 ];
 
 export default function AirQuality() {
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
+  const [from, setFrom] = useState(DEFAULT_FROM);
+  const [to, setTo] = useState(DEFAULT_TO);
   const [stationId, setStationId] = useState("");
   const [magnitude, setMagnitude] = useState("");
   const [magnitudeCode, setMagnitudeCode] = useState("");
@@ -69,7 +69,7 @@ export default function AirQuality() {
         />
         <FormField
           label="Magnitud"
-          placeholder="Nombre o código"
+          placeholder="Ej. SO2 (dióxido de azufre)"
           value={magnitude}
           onChange={(event) => setMagnitude(event.target.value)}
         />

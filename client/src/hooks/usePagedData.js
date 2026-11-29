@@ -1,3 +1,4 @@
+import { DEFAULT_FROM, DEFAULT_TO, toUtcDateFilters } from "../utils/dashboardDates";
 import { useEffect, useState } from "react";
 import { getErrorMessage } from "../utils/errors";
 
@@ -5,7 +6,7 @@ const PAGE_SIZE = 20;
 
 // Cada panel pasa su propia función de API y obtiene su propio estado de paginación.
 export default function usePagedData(fetchPage) {
-  const [filters, setFilters] = useState({});
+  const [filters, setFilters] = useState(() => toUtcDateFilters(DEFAULT_FROM, DEFAULT_TO));
   const [page, setPage] = useState(1);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(true);
