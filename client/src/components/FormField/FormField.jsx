@@ -1,6 +1,7 @@
 import { useId } from "react";
 import styles from "./FormField.module.css";
 
+// Plantilla de campo de formularia. Incluye una etiqueta de label, un input y un span para mostrar errores. 
 export default function FormField({ label, error, ...inputProps }) {
   const id = useId();
   return (
