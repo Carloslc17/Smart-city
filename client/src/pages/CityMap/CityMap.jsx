@@ -12,7 +12,6 @@ const MADRID_CENTER = [40.4168, -3.7038];
 const TRAFFIC_MIN_ZOOM = 14;
 const STATION_TYPES = {
   aire: 'Calidad del aire',
-  aforo: 'Aforo peatonal y ciclista',
   trafico: 'Puntos de medida de tráfico',
 };
 const STATION_ICON = divIcon({
@@ -21,10 +20,6 @@ const STATION_ICON = divIcon({
   iconAnchor: [10, 10],
   popupAnchor: [0, -8],
 });
-
-function getTypeLabel(type) {
-  return STATION_TYPES[type] ?? type;
-}
 
 function getStationPosition(station) {
   const coordinates = station.location?.coordinates;
@@ -51,14 +46,14 @@ function StationMarkers({ stations, type }) {
   return stations
     .filter((station) => station.tipo === type && visibleBounds.contains(station.position))
     .map((station) => {
-      const name = station.nombre || getTypeLabel(station.tipo);
+      const name = station.nombre || STATION_TYPES[type];
       return (
         <Marker key={station._id} position={station.position} icon={STATION_ICON} title={name}>
           <Popup>
             <strong>{name}</strong>
             <dl className={styles.details}>
               <dt>Tipo</dt>
-              <dd>{getTypeLabel(station.tipo)}</dd>
+              <dd>{STATION_TYPES[type]}</dd>
               {station.tipo_elem && (
                 <>
                   <dt>Red</dt>
@@ -76,7 +71,7 @@ function StationMarkers({ stations, type }) {
 
 export default function CityMap() {
   const [stations, setStations] = useState([]);
-  const [selectedType, setSelectedType] = useState('aire');
+  const [selectedType, setSelectedType] = useState('');
   const [status, setStatus] = useState('loading');
   const [attempt, setAttempt] = useState(0);
 
@@ -87,8 +82,9 @@ export default function CityMap() {
       try {
         const result = await getStationsRequest(controller.signal);
         const locations = result.flatMap((station) => {
+          if (!Object.hasOwn(STATION_TYPES, station.tipo)) return [];
           const position = getStationPosition(station);
-          return position ? [{ ...station, position, tipo: station.tipo || 'Sin clasificar' }] : [];
+          return position ? [{ ...station, position }] : [];
         });
         if (controller.signal.aborted) return;
         setStations(locations);
@@ -107,28 +103,27 @@ export default function CityMap() {
     setAttempt((previous) => previous + 1);
   }
 
-  const types = [...new Set(stations.map((station) => station.tipo))]
-    .sort((first, second) => getTypeLabel(first).localeCompare(getTypeLabel(second), 'es'));
-  const activeType = types.includes(selectedType) ? selectedType : (types[0] ?? '');
+  const hasSelectedStations = stations.some((station) => station.tipo === selectedType);
 
   return (
     <section>
       <h2 className={styles.title}>Mapa de Madrid</h2>
-      <p>Cada punto marca un lugar donde se mide la calidad del aire, el paso de peatones y bicicletas o el tráfico.</p>
+      <p>Elige un tipo de estación para ver sus puntos de medida.</p>
 
-      {types.length > 0 && (
-        <div className={styles.filters}>
-          <label htmlFor="station-type">Tipo de estación</label>
-          <select
-            id="station-type"
-            value={activeType}
-            onChange={(event) => setSelectedType(event.target.value)}
-          >
-            {types.map((type) => <option key={type} value={type}>{getTypeLabel(type)}</option>)}
-          </select>
-          {activeType === 'trafico' && <p>Acerca el mapa para ver los puntos de tráfico de la zona.</p>}
-        </div>
-      )}
+      <div className={styles.filters}>
+        <label htmlFor="station-type">Tipo de estación</label>
+        <select
+          id="station-type"
+          value={selectedType}
+          onChange={(event) => setSelectedType(event.target.value)}
+        >
+          <option value="">-------------</option>
+          {Object.entries(STATION_TYPES).map(([type, label]) => (
+            <option key={type} value={type}>{label}</option>
+          ))}
+        </select>
+        {selectedType === 'trafico' && <p>Acerca el mapa para ver los puntos de tráfico de la zona.</p>}
+      </div>
 
       <div className={styles.mapFrame}>
         <MapContainer center={MADRID_CENTER} zoom={12} scrollWheelZoom={false} className={styles.map}>
@@ -140,7 +135,7 @@ export default function CityMap() {
           <LayersControl position="topright" collapsed={false}>
             <LayersControl.Overlay checked name="Estaciones">
               <LayerGroup>
-                <StationMarkers stations={stations} type={activeType} />
+                {selectedType && <StationMarkers stations={stations} type={selectedType} />}
               </LayerGroup>
             </LayersControl.Overlay>
           </LayersControl>
@@ -148,8 +143,8 @@ export default function CityMap() {
       </div>
 
       {status === 'loading' && <p role="status">Cargando estaciones…</p>}
-      {status === 'ready' && stations.length === 0 && (
-        <p role="status">No hay estaciones con ubicación disponible.</p>
+      {status === 'ready' && selectedType && !hasSelectedStations && (
+        <p role="status">No hay estaciones de este tipo con ubicación disponible.</p>
       )}
       {status === 'error' && (
         <div className={styles.notice}>
