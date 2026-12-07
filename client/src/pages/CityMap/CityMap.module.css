@@ -1,0 +1,41 @@
+.title {
+  margin-top: 0;
+}
+
+.mapFrame {
+  isolation: isolate;
+  overflow: hidden;
+  margin-block: 1.25rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.map {
+  height: clamp(20rem, 65vh, 39rem);
+  background: #e6e9e2;
+  color: #172128;
+  color-scheme: light;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0.4rem 0 0;
+}
+
+.details dt {
+  font-weight: 600;
+}
+
+.details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
