@@ -2,6 +2,24 @@
   margin-top: 0;
 }
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1rem;
+}
+
+.filters select {
+  max-width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
 .mapFrame {
   isolation: isolate;
   overflow: hidden;
@@ -15,6 +33,21 @@
   background: #e6e9e2;
   color: #172128;
   color-scheme: light;
+}
+
+.stationDot {
+  display: grid;
+  place-items: center;
+}
+
+.stationDot::before {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #007393;
+  box-shadow: 0 0 0 1px #00536a;
+  content: '';
 }
 
 .details {
