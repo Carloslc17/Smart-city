@@ -6,6 +6,8 @@ import {
 import 'leaflet/dist/leaflet.css';
 import { getStationsRequest } from '../../api/stations.api';
 import Button from '../../components/Button/Button';
+import TransportLayer from './TransportLayer';
+import { getMapPosition } from './mapCoordinates';
 import styles from './CityMap.module.css';
 
 const MADRID_CENTER = [40.4168, -3.7038];
@@ -14,23 +16,20 @@ const STATION_TYPES = {
   aire: 'Calidad del aire',
   trafico: 'Puntos de medida de tráfico',
 };
+const TRANSPORT_MODES = {
+  autobus: 'Autobús urbano',
+  interurbano: 'Autobús interurbano',
+  metro: 'Metro',
+  metroligero: 'Metro ligero',
+  cercanias: 'Cercanías',
+  taxi: 'Taxi',
+};
 const STATION_ICON = divIcon({
   className: styles.stationDot,
   iconSize: [20, 20],
   iconAnchor: [10, 10],
   popupAnchor: [0, -8],
 });
-
-function getStationPosition(station) {
-  const coordinates = station.location?.coordinates;
-  if (!Array.isArray(coordinates) || coordinates.length < 2) return null;
-
-  // GeoJSON guarda longitud primero. Leaflet recibe latitud primero.
-  const [longitude, latitude] = coordinates;
-  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
-  if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return null;
-  return [latitude, longitude];
-}
 
 function StationMarkers({ stations, type }) {
   const [bounds, setBounds] = useState(null);
@@ -72,6 +71,7 @@ function StationMarkers({ stations, type }) {
 export default function CityMap() {
   const [stations, setStations] = useState([]);
   const [selectedType, setSelectedType] = useState('');
+  const [transportMode, setTransportMode] = useState('');
   const [status, setStatus] = useState('loading');
   const [attempt, setAttempt] = useState(0);
 
@@ -83,7 +83,7 @@ export default function CityMap() {
         const result = await getStationsRequest(controller.signal);
         const locations = result.flatMap((station) => {
           if (!Object.hasOwn(STATION_TYPES, station.tipo)) return [];
-          const position = getStationPosition(station);
+          const position = getMapPosition(station.location);
           return position ? [{ ...station, position }] : [];
         });
         if (controller.signal.aborted) return;
@@ -108,8 +108,6 @@ export default function CityMap() {
   return (
     <section>
       <h2 className={styles.title}>Mapa de Madrid</h2>
-      <p>Elige un tipo de estación para ver sus puntos de medida.</p>
-
       <div className={styles.filters}>
         <label htmlFor="station-type">Tipo de estación</label>
         <select
@@ -122,8 +120,19 @@ export default function CityMap() {
             <option key={type} value={type}>{label}</option>
           ))}
         </select>
-        {selectedType === 'trafico' && <p>Acerca el mapa para ver los puntos de tráfico de la zona.</p>}
+        <label htmlFor="transport-mode">Transporte</label>
+        <select
+          id="transport-mode"
+          value={transportMode}
+          onChange={(event) => setTransportMode(event.target.value)}
+        >
+          <option value="">-------------</option>
+          {Object.entries(TRANSPORT_MODES).map(([mode, label]) => (
+            <option key={mode} value={mode}>{label}</option>
+          ))}
+        </select>
       </div>
+      {selectedType === 'trafico' && <p>Acerca el mapa para ver los puntos de tráfico de la zona.</p>}
 
       <div className={styles.mapFrame}>
         <MapContainer center={MADRID_CENTER} zoom={12} scrollWheelZoom={false} className={styles.map}>
@@ -139,6 +148,9 @@ export default function CityMap() {
               </LayerGroup>
             </LayersControl.Overlay>
           </LayersControl>
+          {transportMode && (
+            <TransportLayer key={transportMode} mode={transportMode} label={TRANSPORT_MODES[transportMode]} />
+          )}
         </MapContainer>
       </div>
 

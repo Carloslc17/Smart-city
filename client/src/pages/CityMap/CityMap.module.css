@@ -50,6 +50,28 @@
   content: '';
 }
 
+.transportDot::before {
+  border-radius: 2px;
+  background: #8b3fb5;
+  box-shadow: 0 0 0 1px #633081;
+}
+
+.transportStatus {
+  position: absolute;
+  z-index: 500;
+  bottom: 1.65rem;
+  left: 0.6rem;
+  max-width: calc(100% - 1.2rem);
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.4rem;
+  background: #fff;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 25%);
+}
+
+.transportStatus button {
+  margin-left: 0.5rem;
+}
+
 .details {
   display: grid;
   grid-template-columns: auto 1fr;
