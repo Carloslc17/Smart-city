@@ -12,6 +12,7 @@ import Accidents from "../pages/Accidents/Accidents";
 import NotFound from "../pages/NotFound/NotFound";
 
 const CityMap = lazy(() => import("../pages/CityMap/CityMap"));
+const AccidentHeatMap = lazy(() => import("../pages/CityMap/AccidentHeatMap"));
 
 export default function AppRouter() {
   return (
@@ -32,6 +33,11 @@ export default function AppRouter() {
           <Route path="/mapa" element={
             <Suspense fallback={<p role="status">Cargando mapa…</p>}>
               <CityMap />
+            </Suspense>
+          } />
+          <Route path="/mapa/accidentes" element={
+            <Suspense fallback={<p role="status">Cargando mapa.</p>}>
+              <AccidentHeatMap />
             </Suspense>
           } />
         </Route>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { divIcon } from 'leaflet';
 import {
   LayerGroup, LayersControl, MapContainer, Marker, Popup, TileLayer, useMapEvents,
@@ -108,6 +109,7 @@ export default function CityMap() {
   return (
     <section>
       <h2 className={styles.title}>Mapa de Madrid</h2>
+      <Link to="/mapa/accidentes">Mapa de calor de accidentes</Link>
       <div className={styles.filters}>
         <label htmlFor="station-type">Tipo de estación</label>
         <select

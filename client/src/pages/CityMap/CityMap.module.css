@@ -94,3 +94,19 @@
   align-items: center;
   gap: 0.5rem 1rem;
 }
+
+.heatLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.heatScale {
+  width: 7rem;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(90deg, #2563eb, #20c997, #ffcf36, #dc2626);
+}
