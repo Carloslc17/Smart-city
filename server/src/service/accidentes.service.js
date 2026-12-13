@@ -1,6 +1,22 @@
 import Accidente from '../models/Accidente.js';
 import { consultarPagina } from './paginacion.js';
 
+export async function buscarPuntosCalor(desde, hasta) {
+    const accidentes = await Accidente.find({
+        fecha: { $gte: desde, $lte: hasta },
+        'location.type': 'Point',
+    }).select({ _id: 0, 'location.coordinates': 1 }).lean();
+
+    return accidentes.flatMap(({ location }) => {
+        if (!Array.isArray(location?.coordinates)) return [];
+        const [longitude, latitude] = location.coordinates;
+        if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) return [];
+        if (Math.abs(longitude) > 180 || Math.abs(latitude) > 90) return [];
+        if (longitude === 0 && latitude === 0) return [];
+        return [[latitude, longitude]];
+    });
+}
+
 export function buscar(filters, page, limit) {
     const filtro = {};
 
