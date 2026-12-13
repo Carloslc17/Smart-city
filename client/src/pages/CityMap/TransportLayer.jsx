@@ -6,6 +6,7 @@ import { getMapPosition } from './mapCoordinates';
 import styles from './CityMap.module.css';
 
 const MIN_ZOOM = 15;
+const MAX_POINTS = 300;
 const TRANSPORT_ICON = divIcon({
   className: `${styles.stationDot} ${styles.transportDot}`,
   iconSize: [20, 20],
@@ -37,6 +38,10 @@ export default function TransportLayer({ mode, label }) {
     moveend: () => setArea(getVisibleArea(map)),
   });
 
+  useEffect(() => {
+    if (map.getZoom() < MIN_ZOOM) map.setZoom(MIN_ZOOM);
+  }, [map]);
+
   const canLoad = zoom >= MIN_ZOOM && Boolean(bbox);
 
   useEffect(() => {
@@ -45,7 +50,8 @@ export default function TransportLayer({ mode, label }) {
 
     async function loadPoints() {
       try {
-        const points = await getTransportRequest(mode, bbox, controller.signal);
+        const points = await getTransportRequest(mode, bbox, MAX_POINTS + 1, controller.signal);
+        if (!Array.isArray(points)) throw new Error('Respuesta de transporte no válida');
         if (!controller.signal.aborted) setResult({ bbox, attempt, points });
       } catch {
         if (!controller.signal.aborted) setResult({ bbox, attempt, error: true });
@@ -71,12 +77,20 @@ export default function TransportLayer({ mode, label }) {
   if (currentResult?.points.length === 0) {
     return <div className={styles.transportStatus} role="status">No hay puntos de este modo en la zona visible.</div>;
   }
-
+  const visiblePoints = result?.points ?? [];
   return (
     <>
       {!currentResult && <div className={styles.transportStatus} role="status">Cargando transporte…</div>}
+      {currentResult && visiblePoints.length > MAX_POINTS && (
+        <div className={styles.transportStatus}>
+          <span role="status">Mostrando {MAX_POINTS} puntos. Acerca el mapa para acotar la zona.</span>
+          <button type="button" onClick={() => map.zoomIn()} disabled={zoom >= map.getMaxZoom()}>
+            Acercar mapa
+          </button>
+        </div>
+      )}
       <LayerGroup>
-        {(result?.points ?? []).map((point) => {
+        {visiblePoints.slice(0, MAX_POINTS).map((point) => {
           const position = getMapPosition(point.location);
           if (!position) return null;
           const name = point.nombre || label;

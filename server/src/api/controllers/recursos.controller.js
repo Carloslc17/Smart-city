@@ -40,9 +40,19 @@ export const getContenedor = async (req, res) => {
 };
 
 export const getPuntosTransporte = async (req, res) => {
-    const { modo, bbox } = req.query;
+    const { modo, bbox, limit } = req.query;
     if (modo !== undefined && (typeof modo !== 'string' || !modo.trim())) {
         return res.status(400).json({ message: 'El modo de transporte debe ser un texto.' });
+    }
+
+    const maxResults = limit === undefined ? undefined : Number(limit);
+    if (limit !== undefined && (
+        typeof limit !== 'string'
+        || !Number.isInteger(maxResults)
+        || maxResults < 1
+        || maxResults > 1000
+    )) {
+        return res.status(400).json({ message: 'limit debe ser un entero entre 1 y 1000.' });
     }
 
     let bounds;
@@ -61,7 +71,7 @@ export const getPuntosTransporte = async (req, res) => {
         }
     }
 
-    res.json(await puntosTransporteService.getAll({ modo: modo?.trim(), bounds }));
+    res.json(await puntosTransporteService.getAll({ modo: modo?.trim(), bounds, limit: maxResults }));
 };
 
 export const getPuntoTransporte = async (req, res) => {
