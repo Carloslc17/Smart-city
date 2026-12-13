@@ -52,8 +52,8 @@
 
 .transportDot::before {
   border-radius: 2px;
-  background: #8b3fb5;
-  box-shadow: 0 0 0 1px #633081;
+  background: #193968;
+  box-shadow: 0 0 0 1px #102744;
 }
 
 .transportStatus {

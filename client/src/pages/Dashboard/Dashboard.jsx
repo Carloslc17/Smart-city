@@ -37,6 +37,9 @@ export default function Dashboard() {
             <Link to={area.path}>{area.label} <span aria-hidden="true">→</span></Link>
           </article>
         ))}
+        <Link className={styles.mapLink} to="/mapa">
+          Mapa de Madrid <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );
