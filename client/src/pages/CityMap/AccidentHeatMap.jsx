@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import * as leaflet from 'leaflet';
 import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -7,6 +6,7 @@ import { getAccidentHeatPoints } from '../../api/urbanData.api';
 import Button from '../../components/Button/Button';
 import FormField from '../../components/FormField/FormField';
 import { DEFAULT_FROM, toUtcDateFilters } from '../../utils/dashboardDates';
+import MapNavigation from './MapNavigation';
 import styles from './CityMap.module.css';
 
 const INITIAL_PERIOD = { from: DEFAULT_FROM, to: '2051-01-31' };
@@ -76,11 +76,11 @@ export default function AccidentHeatMap() {
 
   return (
     <section>
-      <Link to="/mapa">Volver al mapa</Link>
-      <h2>Mapa de calor de accidentes</h2>
+      <h2 className={styles.title}>Mapa de calor de accidentes</h2>
+      <MapNavigation />
       <p>Los tonos cálidos indican una mayor concentración de accidentes registrados en el periodo.</p>
 
-      <form className={styles.filters} onSubmit={applyDates}>
+      <form className={styles.dateFilters} onSubmit={applyDates}>
         <FormField type="date" name="from" label="Desde" defaultValue={INITIAL_PERIOD.from} required />
         <FormField type="date" name="to" label="Hasta" defaultValue={INITIAL_PERIOD.to} required />
         <Button type="submit">Aplicar fechas</Button>
