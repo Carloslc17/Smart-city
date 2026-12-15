@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "../components/ProtectedRoute/ProtectedRoute";
 import PublicOnlyRoute from "../components/PublicOnlyRoute/PublicOnlyRoute";
@@ -9,6 +10,9 @@ import Traffic from "../pages/Traffic/Traffic";
 import AirQuality from "../pages/AirQuality/AirQuality";
 import Accidents from "../pages/Accidents/Accidents";
 import NotFound from "../pages/NotFound/NotFound";
+
+const CityMap = lazy(() => import("../pages/CityMap/CityMap"));
+const AccidentHeatMap = lazy(() => import("../pages/CityMap/AccidentHeatMap"));
 
 export default function AppRouter() {
   return (
@@ -26,6 +30,16 @@ export default function AppRouter() {
           <Route path="/trafico" element={<Traffic />} />
           <Route path="/aire" element={<AirQuality />} />
           <Route path="/seguridad-vial" element={<Accidents />} />
+          <Route path="/mapa" element={
+            <Suspense fallback={<p role="status">Cargando mapa…</p>}>
+              <CityMap />
+            </Suspense>
+          } />
+          <Route path="/mapa/accidentes" element={
+            <Suspense fallback={<p role="status">Cargando mapa.</p>}>
+              <AccidentHeatMap />
+            </Suspense>
+          } />
         </Route>
       </Route>
 

@@ -91,6 +91,22 @@ export const getAccidentes = async (req, res) => {
     res.json(await accidentesService.buscar(options.filters, options.page, options.limit));
 };
 
+export const getAccidentesCalor = async (req, res) => {
+    const desde = getDate(req.query, 'desde');
+    let hasta = getDate(req.query, 'hasta');
+    if (!desde || !hasta) {
+        throw new AppError('Indica las fechas desde y hasta.', 400);
+    }
+
+    const dayInMs = 86_400_000;
+    if (req.query.hasta.length === 10) hasta = new Date(hasta.getTime() + dayInMs - 1);
+    if (desde > hasta || hasta - desde >= 366 * dayInMs) {
+        throw new AppError('Indica un periodo válido de hasta 366 días.', 400);
+    }
+
+    res.json({ points: await accidentesService.buscarPuntosCalor(desde, hasta) });
+};
+
 // Filtros de calidad del aire: estacion, magnitud e id de magnitud
 export const getCalidadAire = async (req, res) => {
     const options = getSearchOptions(req.query);
