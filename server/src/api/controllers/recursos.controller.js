@@ -3,6 +3,10 @@ import * as estacionesService from '../../service/estaciones.service.js';
 import * as contenedoresService from '../../service/contenedores.service.js';
 import * as puntosTransporteService from '../../service/transporte.service.js';
 
+/* -----------------------
+/ Distritos
+--------------------------*/
+
 export const getDistritos = async (_req, res) => {
     res.json(await distritosService.getAll());
 };
@@ -14,6 +18,10 @@ export const getDistrito = async (req, res) => {
     }
     res.json(distrito);
 };
+
+/* -----------------------
+/ Estaciones
+--------------------------*/
 
 export const getEstaciones = async (_req, res) => {
     res.json(await estacionesService.getAll());
@@ -27,6 +35,10 @@ export const getEstacion = async (req, res) => {
     res.json(estacion);
 };
 
+/* -----------------------
+/ Contenedores
+--------------------------*/
+
 export const getContenedores = async (_req, res) => {
     res.json(await contenedoresService.getAll());
 };
@@ -38,6 +50,10 @@ export const getContenedor = async (req, res) => {
     }
     res.json(contenedor);
 };
+
+/* -----------------------
+/ Puntos de transporte
+--------------------------*/
 
 export const getPuntosTransporte = async (req, res) => {
     const { modo, bbox, limit } = req.query;
@@ -81,3 +97,18 @@ export const getPuntoTransporte = async (req, res) => {
     }
     res.json(puntoTransporte);
 };
+
+/* -----------------------
+/ Censo 
+--------------------------*/
+
+export const getCenso = async (_req, res) => {
+    res.json(await censoService.getAll());
+};
+
+export const getCensoById = async (req, res) => {
+    const censo = await censoService.getById(req.params.id);
+    if (!censo) {
+        return res.status(404).json({ message: 'Censo not found' });
+    }   
+}
