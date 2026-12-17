@@ -39,6 +39,27 @@ export const getContenedor = async (req, res) => {
     res.json(contenedor);
 };
 
+export const addContenedor = async (req, res) => {
+    const contenedor = await contenedoresService.add(req.body);
+    res.status(201).json(contenedor);
+}
+
+export const updateContenedor = async (req, res) => {
+    const contenedor = await contenedoresService.update(req.params.id, req.body);
+    if (!contenedor) {
+        return res.status(404).json({message: 'Contenedor not found'});
+    }
+    res.json(contenedor);
+}
+
+export const removeContenedor = async (req, res) => {
+    const contenedor = await contenedoresService.remove(req.params.id);
+    if (!contenedor) {
+        return res.status(404).json({message: 'Contenedor not found'});
+    }
+    res.json(contenedor);
+}
+
 export const getPuntosTransporte = async (req, res) => {
     const { modo, bbox, limit } = req.query;
     if (modo !== undefined && (typeof modo !== 'string' || !modo.trim())) {
