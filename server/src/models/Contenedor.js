@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import PointSchema from './_point.js';
 const { Schema } = mongoose;
 
 const viaSchema = new Schema({
@@ -12,6 +11,7 @@ const viaSchema = new Schema({
 
 const contenedoresSchema = new Schema({
     tipo : {type : String},
+    modelo : {type : String},
     descripcion : {type : String},
     cantidad : {type : Number},
 }, { _id : false })
@@ -24,7 +24,7 @@ const contenedorSchema = new Schema({
     contenedores : {type : [contenedoresSchema]},  
     distrito_cod : {type : Number},
     barrio_cod : {type : Number}, 
-    location : {type : PointSchema},
+    _fuente : {type : String},
 }, {
     collection : 'contenedores',
     versionKey : false,
