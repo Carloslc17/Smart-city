@@ -20,6 +20,11 @@ export async function getCensus(params, signal) {
   return response.data;
 }
 
+export async function getDistricts(signal) {
+  const response = await http.get("/distritos", { signal });
+  return response.data;
+}
+
 export async function getAccidentHeatPoints(params, signal) {
   const response = await http.get("/accidentes/calor", { params, signal, timeout: 10000 });
   return response.data.points;
