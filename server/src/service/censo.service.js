@@ -1,4 +1,7 @@
-import Censo from '../models/censo.model.js';
+import Censo from '../models/Censo.js';
+import { consultarPagina } from './paginacion.js';
 
-export const getAll = () => Censo.find().sort({ _id: 1 }).lean();
+export const getAll = (page, limit) =>
+    consultarPagina(Censo, {}, { _id: 1 }, page, limit);
+
 export const getById = (id) => Censo.findById(id).lean();
