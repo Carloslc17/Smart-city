@@ -16,7 +16,6 @@ export default function ContainerFilters({
     <section className={styles.block} aria-labelledby="container-filters-title">
       <div className={styles.blockHeading}>
         <h3 id="container-filters-title">Filtros</h3>
-        <span>La calle se consulta después de 300 ms</span>
       </div>
       {loading && <p className={styles.status} role="status">Cargando filtros…</p>}
       {error && <p className={styles.error} role="alert">{error}</p>}
@@ -26,6 +25,7 @@ export default function ContainerFilters({
           <select
             id="container-type"
             value={filters.tipo}
+            placeholder="Ej. ENVASES"
             disabled={loading}
             onChange={(event) => onChange("tipo", event.target.value)}
           >
@@ -40,6 +40,7 @@ export default function ContainerFilters({
           <select
             id="via-type"
             value={filters.tipo_via}
+            placeholder="Ej. Calle Mayor"
             disabled={loading}
             onChange={(event) => onChange("tipo_via", event.target.value)}
           >

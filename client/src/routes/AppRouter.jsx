@@ -9,7 +9,7 @@ import Dashboard from "../pages/Dashboard/Dashboard";
 import Traffic from "../pages/Traffic/Traffic";
 import AirQuality from "../pages/AirQuality/AirQuality";
 import Accidents from "../pages/Accidents/Accidents";
-import ContainersDashboard from "../pages/ContainersDashboard";
+import ContainersDashboard from "../pages/Containers/ContainersDashboard";
 import NotFound from "../pages/NotFound/NotFound";
 
 const CityMap = lazy(() => import("../pages/CityMap/CityMap"));

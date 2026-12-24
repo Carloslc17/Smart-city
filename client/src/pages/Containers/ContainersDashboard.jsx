@@ -1,9 +1,9 @@
-import ContainerDetail from "../components/containers/ContainerDetail";
-import ContainerFilters from "../components/containers/ContainerFilters";
-import ContainersTable from "../components/containers/ContainersTable";
-import ContainerTypesChart from "../components/containers/ContainerTypesChart";
-import SummaryCards from "../components/containers/SummaryCards";
-import useContainers from "../hooks/useContainers";
+import ContainerDetail from "../../components/containers/ContainerDetail";
+import ContainerFilters from "../../components/containers/ContainerFilters";
+import ContainersTable from "../../components/containers/ContainersTable";
+import ContainerTypesChart from "../../components/containers/ContainerTypesChart";
+import SummaryCards from "../../components/containers/SummaryCards";
+import useContainers from "../../hooks/useContainers";
 
 export default function ContainersDashboard() {
   const data = useContainers();

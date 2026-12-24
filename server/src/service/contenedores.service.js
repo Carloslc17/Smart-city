@@ -10,12 +10,15 @@ function escapeRegex(value) {
 function buildFilter(filters) {
     const filtro = {};
 
+    // Filtrar por tipo
     if (filters.tipo) {
         filtro['contenedores.tipo'] = filters.tipo;
     }
+    // Filtrar por tipo de via
     if (filters.tipo_via !== undefined) {
         filtro['via.tipo'] = filters.tipo_via;
     }
+    // Filtrar por calle
     if (filters.calle) {
         filtro['via.nombre'] = new RegExp(escapeRegex(filters.calle), 'i');
     }
@@ -31,6 +34,7 @@ export const add = (contenedor) => Contenedor.create(contenedor);
 export const update = (id, contenedor) => Contenedor.findByIdAndUpdate(id, contenedor, { new: true }).lean();
 export const remove = (id) => Contenedor.findByIdAndDelete(id).lean();
 
+// Aplicar filtros y devolver resumen de cantidad de ubicaciones, contenedores y tipos.
 export async function getSummary(filters) {
     const cantidad = {
         $convert: {
@@ -81,6 +85,7 @@ export async function getSummary(filters) {
     };
 }
 
+// Devuelve los valores distintos de tipo de contenedor y tipo de via.
 export async function getFilterOptions() {
     const [tipos, tipos_via] = await Promise.all([
         Contenedor.distinct('contenedores.tipo'),
