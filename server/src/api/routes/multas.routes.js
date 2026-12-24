@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getMultas, getMulta } from '../controllers/recursos.controller.js';
+import { getMultas, getMulta } from '../controllers/datosUrbanos.controller.js';
 
 const router = Router();
 

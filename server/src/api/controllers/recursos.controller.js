@@ -83,14 +83,4 @@ export const getPuntoTransporte = async (req, res) => {
     res.json(puntoTransporte);
 };
 
-export const getMultas = async (_req, res) => {
-    res.json(await multasService.getAll());
-};
 
-export const getMulta = async (req, res) => {
-    const multa = await multasService.getById(req.params.id);
-    if (!multa) {
-        return res.status(404).json({ message: 'Multa not found' });
-    }
-    res.json(multa);
-};

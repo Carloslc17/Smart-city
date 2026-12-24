@@ -15,6 +15,11 @@ export async function getAccidents(params, signal) {
   return response.data;
 }
 
+export async function getFines(params, signal) {
+  const response = await http.get("/multas", { params, signal });
+  return response.data;
+}
+
 export async function getAccidentHeatPoints(params, signal) {
   const response = await http.get("/accidentes/calor", { params, signal, timeout: 10000 });
   return response.data.points;
