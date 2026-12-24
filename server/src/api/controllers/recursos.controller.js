@@ -2,6 +2,7 @@ import * as distritosService from '../../service/distritos.service.js';
 import * as estacionesService from '../../service/estaciones.service.js';
 import * as contenedoresService from '../../service/contenedores.service.js';
 import * as puntosTransporteService from '../../service/transporte.service.js';
+import * as multasService from '../../service/multas.service.js';
 
 export const getDistritos = async (_req, res) => {
     res.json(await distritosService.getAll());
@@ -80,4 +81,16 @@ export const getPuntoTransporte = async (req, res) => {
         return res.status(404).json({ message: 'Punto de transporte not found' });
     }
     res.json(puntoTransporte);
+};
+
+export const getMultas = async (_req, res) => {
+    res.json(await multasService.getAll());
+};
+
+export const getMulta = async (req, res) => {
+    const multa = await multasService.getById(req.params.id);
+    if (!multa) {
+        return res.status(404).json({ message: 'Multa not found' });
+    }
+    res.json(multa);
 };
