@@ -14,9 +14,9 @@ function buildFilter(filters) {
     if (filters.tipo) {
         filtro['contenedores.tipo'] = filters.tipo;
     }
-    // Filtrar por tipo de via
-    if (filters.tipo_via !== undefined) {
-        filtro['via.tipo'] = filters.tipo_via;
+    // Filtrar por barrio
+    if (filters.barrio) {
+        filtro.barrio = new RegExp(escapeRegex(filters.barrio), 'i');
     }
     // Filtrar por calle
     if (filters.calle) {
@@ -85,12 +85,9 @@ export async function getSummary(filters) {
     };
 }
 
-// Devuelve los valores distintos de tipo de contenedor y tipo de via.
+// Devuelve los valores distintos de tipo de contenedor.
 export async function getFilterOptions() {
-    const [tipos, tipos_via] = await Promise.all([
-        Contenedor.distinct('contenedores.tipo'),
-        Contenedor.distinct('via.tipo'),
-    ]);
+    const tipos = await Contenedor.distinct('contenedores.tipo');
 
     const sortValues = (a, b) => {
         if (a === null) return 1;
@@ -100,6 +97,5 @@ export async function getFilterOptions() {
 
     return {
         tipos_contenedor: tipos.sort(sortValues),
-        tipos_via: tipos_via.sort(sortValues),
     };
 }

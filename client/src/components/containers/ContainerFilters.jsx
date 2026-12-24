@@ -1,7 +1,5 @@
 import styles from "./containers.module.css";
 
-const SIN_DATO = "__sin_dato__";
-
 export default function ContainerFilters({
   filters,
   options,
@@ -10,7 +8,6 @@ export default function ContainerFilters({
   onChange,
 }) {
   const tipos = options?.tipos_contenedor ?? [];
-  const tiposVia = options?.tipos_via ?? [];
 
   return (
     <section className={styles.block} aria-labelledby="container-filters-title">
@@ -36,21 +33,14 @@ export default function ContainerFilters({
           </select>
         </div>
         <div className={styles.field}>
-          <label htmlFor="via-type">Tipo de vía</label>
-          <select
-            id="via-type"
-            value={filters.tipo_via}
-            placeholder="Ej. Calle Mayor"
-            disabled={loading}
-            onChange={(event) => onChange("tipo_via", event.target.value)}
-          >
-            <option value="">Todos</option>
-            {tiposVia.map((tipo) => (
-              <option key={tipo ?? SIN_DATO} value={tipo ?? SIN_DATO}>
-                {tipo ?? "Sin dato"}
-              </option>
-            ))}
-          </select>
+          <label htmlFor="neighborhood-name">Barrio</label>
+          <input
+            id="neighborhood-name"
+            type="search"
+            placeholder="Ej. Centro"
+            value={filters.barrio}
+            onChange={(event) => onChange("barrio", event.target.value)}
+          />
         </div>
         <div className={styles.field}>
           <label htmlFor="street-name">Calle</label>
@@ -63,7 +53,7 @@ export default function ContainerFilters({
           />
         </div>
       </div>
-      {!loading && !error && tipos.length === 0 && tiposVia.length === 0 && (
+      {!loading && !error && tipos.length === 0 && (
         <p className={styles.empty}>No hay opciones de filtro disponibles.</p>
       )}
     </section>

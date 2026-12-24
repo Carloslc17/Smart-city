@@ -28,12 +28,9 @@ function getInteger(query, name, fallback, maximum) {
 
 // Convierte los filtros del dashboard al formato usado por el servicio.
 function parseContenedoresFilters(query) {
-    let tipo_via = getString(query, 'tipo_via');
-    if (tipo_via === '__sin_dato__') tipo_via = null;
-
     return {
         tipo: getString(query, 'tipo'),
-        tipo_via,
+        barrio: getString(query, 'barrio'),
         calle: getString(query, 'calle'),
     };
 }

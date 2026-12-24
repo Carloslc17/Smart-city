@@ -8,7 +8,7 @@ import {
 import { getErrorMessage } from "../utils/errors";
 
 const PAGE_SIZE = 20;
-const EMPTY_FILTERS = { tipo: "", tipo_via: "", calle: "" };
+const EMPTY_FILTERS = { tipo: "", barrio: "", calle: "" };
 
 function setAppliedValue(filters, name, value) {
   const next = { ...filters };
@@ -26,7 +26,7 @@ export default function useContainers() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
-  const [options, setOptions] = useState({ tipos_contenedor: [], tipos_via: [] });
+  const [options, setOptions] = useState({ tipos_contenedor: [] });
   const [optionsLoading, setOptionsLoading] = useState(true);
   const [optionsError, setOptionsError] = useState("");
   const [selectedId, setSelectedId] = useState(null);
@@ -37,12 +37,15 @@ export default function useContainers() {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setFilters((current) => setAppliedValue(current, "calle", draftFilters.calle.trim()));
+      setFilters((current) => {
+        const withBarrio = setAppliedValue(current, "barrio", draftFilters.barrio.trim());
+        return setAppliedValue(withBarrio, "calle", draftFilters.calle.trim());
+      });
       setPage(1);
     }, 300);
 
     return () => window.clearTimeout(timer);
-  }, [draftFilters.calle]);
+  }, [draftFilters.barrio, draftFilters.calle]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -123,7 +126,7 @@ export default function useContainers() {
 
   function changeFilter(name, value) {
     setDraftFilters((current) => ({ ...current, [name]: value }));
-    if (name !== "calle") {
+    if (name !== "barrio" && name !== "calle") {
       setFilters((current) => setAppliedValue(current, name, value));
       setPage(1);
     }
