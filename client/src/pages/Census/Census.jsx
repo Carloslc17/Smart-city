@@ -20,12 +20,12 @@ const columns = [
 ];
 
 export default function Census() {
-  const [fecha, setFecha] = useState("");
+  const [fecha, setFecha] = useState("2051-01-01");
   const [distritoCod, setDistritoCod] = useState("");
   const [poblacionMin, setPoblacionMin] = useState("");
   const [districts, setDistricts] = useState([]);
   const [districtError, setDistrictError] = useState("");
-  const data = usePagedData(getCensus, {});
+  const data = usePagedData(getCensus, {fecha: "2051-01-01"});
 
   useEffect(() => {
     const controller = new AbortController();

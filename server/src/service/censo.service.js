@@ -48,7 +48,7 @@ export const getAll = async (page, limit, filters) => {
                 total: 1,
             },
         },
-        { $sort: { distrito_cod: 1, barrio_cod: 1, fecha_extraccion: -1 } },
+        { $sort: { fecha_extraccion: 1, distrito_cod: 1, barrio_cod: 1 } },
         { $skip: (page - 1) * limit },
         { $limit: limit + 1 },
     ]);
