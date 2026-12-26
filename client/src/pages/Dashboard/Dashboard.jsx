@@ -22,6 +22,15 @@ const areas = [
   },
 ];
 
+const areas2 = [
+  {
+    title: "Contenedores",
+    description: "Consulta la ubicación y numero de los contenedores de residuos.",
+    path: "/containers",
+    label: "Abrir contenedores",
+  }
+]
+
 export default function Dashboard() {
   return (
     <section className={styles.home}>
@@ -40,6 +49,14 @@ export default function Dashboard() {
         <Link className={styles.mapLink} to="/mapa">
           Mapa de Madrid <span aria-hidden="true">→</span>
         </Link>
+        {areas2.map((area) => (
+          <article className={styles.card} key={area.path}>
+            <span className={styles.cardAccent} aria-hidden="true" />
+            <h3>{area.title}</h3>
+            <p>{area.description}</p>
+            <Link to={area.path}>{area.label} <span aria-hidden="true">→</span></Link>
+          </article>
+        ))}
       </div>
     </section>
   );
