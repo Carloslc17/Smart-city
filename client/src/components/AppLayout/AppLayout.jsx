@@ -17,6 +17,7 @@ export default function AppLayout() {
             <NavLink to="/aire">Aire</NavLink>
             <NavLink to="/seguridad-vial">Seguridad vial</NavLink>
             <NavLink to="/censo">Censo</NavLink>
+            <NavLink to="/containers">Contenedores</NavLink>
             <NavLink to="/mapa">Mapa</NavLink>
           </nav>
         </div>

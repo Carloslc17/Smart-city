@@ -10,6 +10,7 @@ import Traffic from "../pages/Traffic/Traffic";
 import AirQuality from "../pages/AirQuality/AirQuality";
 import Accidents from "../pages/Accidents/Accidents";
 import Census from "../pages/Census/Census";
+import ContainersDashboard from "../pages/Containers/ContainersDashboard";
 import NotFound from "../pages/NotFound/NotFound";
 
 const CityMap = lazy(() => import("../pages/CityMap/CityMap"));
@@ -32,6 +33,7 @@ export default function AppRouter() {
           <Route path="/aire" element={<AirQuality />} />
           <Route path="/seguridad-vial" element={<Accidents />} />
           <Route path="/censo" element={<Census />} />
+          <Route path="/containers" element={<ContainersDashboard />} />
           <Route path="/mapa" element={
             <Suspense fallback={<p role="status">Cargando mapa…</p>}>
               <CityMap />
