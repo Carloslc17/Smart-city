@@ -23,7 +23,6 @@ const contenedorSchema = new Schema({
     via : {type : viaSchema}, 
     contenedores : {type : [contenedoresSchema]},  
     distrito_cod : {type : Number},
-    barrio : {type : String},
     barrio_cod : {type : Number}, 
     _fuente : {type : String},
 }, {

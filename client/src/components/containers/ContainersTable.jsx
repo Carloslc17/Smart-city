@@ -49,6 +49,7 @@ export default function ContainersTable({
         <table className={styles.table}>
           <thead>
             <tr>
+              <th>Distrito</th>
               <th>Dirección</th>
               <th>Nº contenedores</th>
               <th>Tipos presentes</th>
@@ -66,6 +67,7 @@ export default function ContainersTable({
                   if (event.key === "Enter" || event.key === " ") onSelect(row._id);
                 }}
               >
+                <td>{displayValue(row.distrito)}</td>
                 <td>{formatAddress(row)}</td>
                 <td>{totalContainers(row)}</td>
                 <td>{typeSummary(row)}</td>

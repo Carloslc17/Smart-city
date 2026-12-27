@@ -1,4 +1,5 @@
 import Contenedor from '../models/Contenedor.js';
+import Distrito from '../models/Distrito.js';
 import { consultarPagina } from './paginacion.js';
 
 // Escapa caracteres especiales para buscar texto literal dentro de una expresión regular.
@@ -7,16 +8,21 @@ function escapeRegex(value) {
 }
 
 // Construye el filtro de MongoDB únicamente con los parámetros presentes.
-function buildFilter(filters) {
+async function buildFilter(filters = {}) {
     const filtro = {};
 
     // Filtrar por tipo
     if (filters.tipo) {
         filtro['contenedores.tipo'] = filters.tipo;
     }
-    // Filtrar por barrio
-    if (filters.barrio) {
-        filtro.barrio = new RegExp(escapeRegex(filters.barrio), 'i');
+    // Resolver el nombre de distrito a sus códigos para filtrar contenedores.
+    if (filters.distrito) {
+        const distritos = await Distrito.find({
+            nombre: new RegExp(escapeRegex(filters.distrito), 'i'),
+        })
+            .select('_id')
+            .lean();
+        filtro.distrito_cod = { $in: distritos.map(({ _id }) => _id) };
     }
     // Filtrar por calle
     if (filters.calle) {
@@ -26,8 +32,39 @@ function buildFilter(filters) {
     return filtro;
 }
 
-export const getAll = (filters, page, limit) =>
-    consultarPagina(Contenedor, buildFilter(filters), { _id: 1 }, page, limit);
+async function addDistrictNames(result) {
+    const codes = [...new Set(
+        result.data
+            .map(({ distrito_cod }) => distrito_cod)
+            .filter((code) => code !== undefined && code !== null),
+    )];
+
+    if (codes.length === 0) return result;
+
+    const distritos = await Distrito.find({ _id: { $in: codes } })
+        .select('_id nombre')
+        .lean();
+    const names = new Map(distritos.map(({ _id, nombre }) => [_id, nombre]));
+
+    return {
+        ...result,
+        data: result.data.map((row) => ({
+            ...row,
+            distrito: names.get(row.distrito_cod),
+        })),
+    };
+}
+
+export async function getAll(filters, page, limit) {
+    const result = await consultarPagina(
+        Contenedor,
+        await buildFilter(filters),
+        { _id: 1 },
+        page,
+        limit,
+    );
+    return addDistrictNames(result);
+}
 
 export const getById = (id) => Contenedor.findById(id).lean();
 export const add = (contenedor) => Contenedor.create(contenedor);
@@ -45,7 +82,7 @@ export async function getSummary(filters) {
         },
     };
     const pipeline = [
-        { $match: buildFilter(filters) },
+        { $match: await buildFilter(filters) },
         { $unwind: '$contenedores' },
     ];
 

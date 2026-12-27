@@ -33,13 +33,13 @@ export default function ContainerFilters({
           </select>
         </div>
         <div className={styles.field}>
-          <label htmlFor="neighborhood-name">Barrio</label>
+          <label htmlFor="district-name">Distrito</label>
           <input
-            id="neighborhood-name"
+            id="district-name"
             type="search"
             placeholder="Ej. Centro"
-            value={filters.barrio}
-            onChange={(event) => onChange("barrio", event.target.value)}
+            value={filters.distrito}
+            onChange={(event) => onChange("distrito", event.target.value)}
           />
         </div>
         <div className={styles.field}>

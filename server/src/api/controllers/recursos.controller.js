@@ -30,7 +30,7 @@ function getInteger(query, name, fallback, maximum) {
 function parseContenedoresFilters(query) {
     return {
         tipo: getString(query, 'tipo'),
-        barrio: getString(query, 'barrio'),
+        distrito: getString(query, 'distrito'),
         calle: getString(query, 'calle'),
     };
 }
@@ -71,8 +71,6 @@ export const getEstacion = async (req, res) => {
 / Contenedores
 --------------------------*/
 
-export const getContenedores = async (_req, res) => {
-    res.json(await contenedoresService.getAll());
 export const getContenedores = async (req, res) => {
     const filters = parseContenedoresFilters(req.query);
     const page = getInteger(req.query, 'page', 1, 1_000_000);

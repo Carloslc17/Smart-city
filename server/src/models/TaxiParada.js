@@ -5,9 +5,7 @@ const { Schema } = mongoose;
 const taxiParadaSchema = new Schema({
     numero : {type : String},
     fecha_alta : {type : Date},
-    distrito : {type : String},
     distrito_cod : {type : Number},
-    barrio : {type : String},
     barrio_cod : {type : Number},
     calle : {type : String},
     finca : {type : String},
