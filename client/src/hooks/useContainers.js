@@ -8,7 +8,7 @@ import {
 import { getErrorMessage } from "../utils/errors";
 
 const PAGE_SIZE = 20;
-const EMPTY_FILTERS = { tipo: "", distrito_cod: "", calle: "" };
+const EMPTY_FILTERS = { tipo: "", distrito: "", calle: "" };
 
 function setAppliedValue(filters, name, value) {
   const next = { ...filters };
@@ -40,8 +40,8 @@ export default function useContainers() {
       setFilters((current) => {
         const withDistrito = setAppliedValue(
           current,
-          "distrito_cod",
-          draftFilters.distrito_cod.trim(),
+          "distrito",
+          draftFilters.distrito.trim(),
         );
         return setAppliedValue(withDistrito, "calle", draftFilters.calle.trim());
       });
@@ -49,7 +49,7 @@ export default function useContainers() {
     }, 300);
 
     return () => window.clearTimeout(timer);
-  }, [draftFilters.distrito_cod, draftFilters.calle]);
+  }, [draftFilters.distrito, draftFilters.calle]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -130,7 +130,7 @@ export default function useContainers() {
 
   function changeFilter(name, value) {
     setDraftFilters((current) => ({ ...current, [name]: value }));
-    if (name !== "distrito_cod" && name !== "calle") {
+    if (name !== "distrito" && name !== "calle") {
       setFilters((current) => setAppliedValue(current, name, value));
       setPage(1);
     }
