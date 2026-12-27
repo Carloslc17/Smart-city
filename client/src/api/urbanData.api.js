@@ -15,6 +15,16 @@ export async function getAccidents(params, signal) {
   return response.data;
 }
 
+export async function getCensus(params, signal) {
+  const response = await http.get("/censo", { params, signal });
+  return response.data;
+}
+
+export async function getDistricts(signal) {
+  const response = await http.get("/distritos", { signal });
+  return response.data;
+}
+
 export async function getFines(params, signal) {
   const response = await http.get("/multas", { params, signal });
   return response.data;
