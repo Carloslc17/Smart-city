@@ -8,7 +8,6 @@ const fotovoltaicaSchema = new Schema({
     direccion : {type : String},
     uso_edificio : {type : String},
     adscripcion : {type : String},
-    distrito : {type : String},
     distrito_cod : {type : Number},
     potencia_kwp : {type : Number},
     empresa_instaladora : {type : String},

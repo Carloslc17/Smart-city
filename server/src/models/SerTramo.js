@@ -3,9 +3,7 @@ import PointSchema from './_point.js';
 const { Schema } = mongoose;
 
 const serTramoSchema = new Schema({
-    distrito : {type : String},
     distrito_cod : {type : Number},
-    barrio :  {type : String},
     barrio_cod : {type : Number},
     finca : {type : String},
     color : {type : String},
