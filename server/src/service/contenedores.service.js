@@ -14,9 +14,9 @@ function buildFilter(filters) {
     if (filters.tipo) {
         filtro['contenedores.tipo'] = filters.tipo;
     }
-    // Filtrar por barrio
-    if (filters.barrio) {
-        filtro.barrio = new RegExp(escapeRegex(filters.barrio), 'i');
+    // Filtrar por código de distrito
+    if (filters.distrito_cod !== undefined) {
+        filtro.distrito_cod = filters.distrito_cod;
     }
     // Filtrar por calle
     if (filters.calle) {

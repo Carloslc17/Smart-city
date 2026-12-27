@@ -26,11 +26,23 @@ function getInteger(query, name, fallback, maximum) {
     return parsed;
 }
 
+// Convierte y valida el código opcional de distrito.
+function getOptionalInteger(query, name) {
+    const value = getString(query, name);
+    if (value === undefined) return undefined;
+
+    const parsed = Number(value);
+    if (!Number.isSafeInteger(parsed) || parsed < 1) {
+        throw new AppError(`El parámetro "${name}" debe ser un entero mayor o igual que 1`, 400);
+    }
+    return parsed;
+}
+
 // Convierte los filtros del dashboard al formato usado por el servicio.
 function parseContenedoresFilters(query) {
     return {
         tipo: getString(query, 'tipo'),
-        barrio: getString(query, 'barrio'),
+        distrito_cod: getOptionalInteger(query, 'distrito_cod'),
         calle: getString(query, 'calle'),
     };
 }
@@ -71,8 +83,6 @@ export const getEstacion = async (req, res) => {
 / Contenedores
 --------------------------*/
 
-export const getContenedores = async (_req, res) => {
-    res.json(await contenedoresService.getAll());
 export const getContenedores = async (req, res) => {
     const filters = parseContenedoresFilters(req.query);
     const page = getInteger(req.query, 'page', 1, 1_000_000);
