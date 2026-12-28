@@ -3,6 +3,7 @@ import * as accidentesService from '../../service/accidentes.service.js';
 import * as aireService from '../../service/aire.service.js';
 import * as traficoService from '../../service/trafico.service.js';
 import * as multasService from '../../service/multas.service.js';
+import * as aforosService from '../../service/aforos.service.js';
 
 // Limites de paginacion
 const DEFAULT_LIMIT = 50; 
@@ -123,6 +124,14 @@ export const getTrafico = async (req, res) => {
     options.filters.idelem = getOptionalInteger(req.query, 'idelem');
     options.filters.tipo_elem = getString(req.query, 'tipo_elem');
     res.json(await traficoService.buscar(options.filters, options.page, options.limit));
+};
+
+// Filtros de aforo: estacion y modo de conteo (personas o bicicletas)
+export const getAforos = async (req, res) => {
+    const options = getSearchOptions(req.query);
+    options.filters.estacion_id = getString(req.query, 'estacion_id');
+    options.filters.modo = getString(req.query, 'modo');
+    res.json(await aforosService.buscar(options.filters, options.page, options.limit));
 };
 
 export const getMulta = async (req, res) => {
