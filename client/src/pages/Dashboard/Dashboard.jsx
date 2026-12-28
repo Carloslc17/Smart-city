@@ -20,6 +20,12 @@ const areas = [
     path: "/seguridad-vial",
     label: "Abrir seguridad vial",
   },
+  {
+    title: "Multas",
+    description: "Consulta las multas por fecha de denuncia y calificación.",
+    path: "/multas",
+    label: "Abrir multas",
+  },
 ];
 
 const areas2 = [

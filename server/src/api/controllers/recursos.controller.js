@@ -38,6 +38,7 @@ function parseContenedoresFilters(query) {
 /* -----------------------
 / Distritos
 --------------------------*/
+import * as multasService from '../../service/multas.service.js';
 
 export const getDistritos = async (_req, res) => {
     res.json(await distritosService.getAll());
@@ -161,6 +162,10 @@ export const getPuntoTransporte = async (req, res) => {
     res.json(puntoTransporte);
 };
 
+
+
+
+
 /* -----------------------
 / Censo 
 --------------------------*/
@@ -174,4 +179,4 @@ export const getCensoById = async (req, res) => {
     if (!censo) {
         return res.status(404).json({ message: 'Censo not found' });
     }   
-}
+};

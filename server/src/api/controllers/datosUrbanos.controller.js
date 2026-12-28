@@ -2,6 +2,7 @@ import AppError from '../../utils/AppError.js';
 import * as accidentesService from '../../service/accidentes.service.js';
 import * as aireService from '../../service/aire.service.js';
 import * as traficoService from '../../service/trafico.service.js';
+import * as multasService from '../../service/multas.service.js';
 
 // Limites de paginacion
 const DEFAULT_LIMIT = 50; 
@@ -122,4 +123,19 @@ export const getTrafico = async (req, res) => {
     options.filters.idelem = getOptionalInteger(req.query, 'idelem');
     options.filters.tipo_elem = getString(req.query, 'tipo_elem');
     res.json(await traficoService.buscar(options.filters, options.page, options.limit));
+};
+
+export const getMulta = async (req, res) => {
+    const multa = await multasService.getById(req.params.id);
+    if (!multa) {
+        return res.status(404).json({ message: 'Multa not found' });
+    }
+    res.json(multa);
+};
+
+// Filtros multas: fecha de denuncia y calificacion/gravedad
+export const getMultas = async (req, res) => {
+    const options = getSearchOptions(req.query);
+    options.filters.calificacion = getString(req.query, 'calificacion');
+    res.json(await multasService.buscar(options.filters, options.page, options.limit));
 };
