@@ -15,6 +15,7 @@ import aireRouter from './api/routes/aire.routes.js';
 import traficoRouter from './api/routes/trafico.routes.js';
 import censoRouter from './api/routes/censo.routes.js';
 import multasRouter from './api/routes/multas.routes.js';
+import patinetesRouter from './api/routes/patinetes.routes.js';
 
 const app = express();
 
@@ -37,6 +38,7 @@ app.use('/api/trafico', traficoRouter);
 app.use('/api/multas', multasRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/censo', censoRouter);
+app.use('/api/patinetes', patinetesRouter);
 
 app.get('/api/health', (_req, res) => {
   res.status(200).json({
