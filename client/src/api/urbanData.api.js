@@ -30,6 +30,11 @@ export async function getFines(params, signal) {
   return response.data;
 }
 
+export async function getScooterProviderTotals(signal) {
+  const response = await http.get("/patinetes/proveedores", { signal });
+  return response.data;
+}
+
 export async function getAccidentHeatPoints(params, signal) {
   const response = await http.get("/accidentes/calor", { params, signal, timeout: 10000 });
   return response.data.points;

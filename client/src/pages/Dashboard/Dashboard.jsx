@@ -26,6 +26,12 @@ const areas = [
     path: "/multas",
     label: "Abrir multas",
   },
+  {
+    title: "Patinetes",
+    description: "Consulta el total de patinetes disponibles por proveedor.",
+    path: "/patinetes",
+    label: "Abrir patinetes",
+  },
 ];
 
 const areas2 = [

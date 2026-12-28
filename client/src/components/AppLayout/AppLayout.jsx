@@ -19,6 +19,7 @@ export default function AppLayout() {
             <NavLink to="/censo">Censo</NavLink>
             <NavLink to="/containers">Contenedores</NavLink>
             <NavLink to="/multas">Multas</NavLink>
+            <NavLink to="/patinetes">Patinetes</NavLink>
             <NavLink to="/mapa">Mapa</NavLink>
           </nav>
         </div>
