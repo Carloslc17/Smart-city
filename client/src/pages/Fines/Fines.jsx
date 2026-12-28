@@ -8,7 +8,7 @@ import {
 } from "../../components/UrbanDashboard/UrbanDashboard";
 import { getFines } from "../../api/urbanData.api";
 import usePagedData from "../../hooks/usePagedData";
-import { DEFAULT_FROM, DEFAULT_TO, displayValue, formatDateTime, toUtcDateFilters } from "../../utils/dashboardDates";
+import { DEFAULT_FROM, DEFAULT_TO, displayValue, formatMonthYear, toUtcDateFilters } from "../../utils/dashboardDates";
 
 function formatBoolean(value) {
   if (value === null || value === undefined || value === "") return "—";
@@ -16,7 +16,7 @@ function formatBoolean(value) {
 }
 
 const columns = [
-  { label: "Fecha", render: (row) => formatDateTime(row.fecha_denuncia) },
+  { label: "Mes", render: (row) => formatMonthYear(row.fecha_denuncia) },
   { label: "Hora", render: (row) => displayValue(row.hora) },
   { label: "Calificación", render: (row) => displayValue(row.calificacion) },
   { label: "Lugar", render: (row) => displayValue(row.lugar) },
@@ -77,7 +77,7 @@ export default function Fines() {
       <section className="tableSection">
         <div className="tableHeading">
           <h3>Multas registradas</h3>
-          <span>Datos de la página actual</span>
+          <span>Datos mensuales: 1/1/2051 = enero de 2051</span>
         </div>
         <ResultsTable columns={columns} rows={data.rows} loading={data.loading} error={data.error} />
         <Pagination pagination={data.pagination} loading={data.loading} onPageChange={data.goToPage} />

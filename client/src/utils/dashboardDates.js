@@ -21,6 +21,19 @@ export function formatDateTime(value) {
   }).format(date);
 }
 
+// Formato de fecha para mostrar en el dashboard -> Solo mes y año
+export function formatMonthYear(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+
+  return new Intl.DateTimeFormat("es-ES", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
 export function displayValue(value) {
   return value === null || value === undefined || value === "" ? "—" : value;
 }
