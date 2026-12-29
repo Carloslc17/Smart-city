@@ -20,17 +20,26 @@
 
 .brand {
   display: flex;
-  width: 214px;
+  width: auto;
   align-items: center;
+  gap: 0.8rem;
   text-decoration: none;
 }
 
 .brand img {
   display: block;
-  width: 206px;
-  height: 56px;
+  width: 72px;
+  height: 64px;
   object-fit: contain;
-  object-position: left center;
+  object-position: center;
+}
+
+.brand span {
+  color: #effaff;
+  font-size: 2.0rem;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .topbarActions,
@@ -187,11 +196,15 @@
   }
 
   .brand {
-    width: 180px;
+    width: auto;
   }
 
   .brand img {
-    width: 172px;
+    width: 64px;
+  }
+
+  .brand span {
+    font-size: 1.05rem;
   }
 
   .sidebar {
@@ -206,12 +219,16 @@
   }
 
   .brand {
-    width: 150px;
+    width: auto;
   }
 
   .brand img {
-    width: 146px;
-    height: 48px;
+    width: 58px;
+    height: 56px;
+  }
+
+  .brand span {
+    font-size: 0.95rem;
   }
 
   .user span:last-child {

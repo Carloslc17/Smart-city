@@ -66,17 +66,18 @@ export default function AppLayout() {
       <header className={styles.topbar}>
         <NavLink to="/" className={styles.brand} aria-label="Ir al resumen de Smart City">
           <img src={logo} alt="" />
+          <span>Smart City</span>
         </NavLink>
         <div className={styles.topbarActions}>
           <span className={styles.user}>
             <span className={styles.avatar} aria-hidden="true">{user?.username?.charAt(0)?.toUpperCase() || "U"}</span>
             <span>{user?.username || "Usuario"}</span>
           </span>
-          <Button variant="ghost" onClick={logout}>Salir</Button>
+          <Button variant="ghost" onClick={logout}>Cerrar Sesion</Button>
         </div>
       </header>
 
-      <div className={styles.workspace}>
+      <div className={styles.workspace}> 
         <aside className={styles.sidebar}>
           <nav aria-label="Navegación principal">
             <NavLink to="/" end className={({ isActive }) => `${styles.navItem} ${isActive ? styles.active : ""}`}>
