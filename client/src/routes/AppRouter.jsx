@@ -13,6 +13,7 @@ import Census from "../pages/Census/Census";
 import ContainersDashboard from "../pages/Containers/ContainersDashboard";
 import Fines from "../pages/Fines/Fines";
 import Scooters from "../pages/Scooters/Scooters";
+import Aforos from "../pages/Aforos/Aforos";
 import NotFound from "../pages/NotFound/NotFound";
 
 const CityMap = lazy(() => import("../pages/CityMap/CityMap"));
@@ -38,6 +39,7 @@ export default function AppRouter() {
           <Route path="/containers" element={<ContainersDashboard />} />
           <Route path="/multas" element={<Fines />} />
           <Route path="/patinetes" element={<Scooters />} />
+          <Route path="/aforos" element={<Aforos />} />
           <Route path="/mapa" element={
             <Suspense fallback={<p role="status">Cargando mapa…</p>}>
               <CityMap />

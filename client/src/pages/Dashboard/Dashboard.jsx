@@ -32,6 +32,12 @@ const areas = [
     path: "/patinetes",
     label: "Abrir patinetes",
   },
+  {
+    title: "Aforos",
+    description: "Consulta el conteo medio de personas y bicicletas por hora.",
+    path: "/aforos",
+    label: "Abrir aforos",
+  },
 ];
 
 const areas2 = [
