@@ -124,18 +124,25 @@ export function Pagination({ pagination, loading, onPageChange }) {
 
 // Grafico de para visualizar datos de accidentalidad, trafico o aire. 
 // Muestra un gráfico de líneas o de barras según el parámetro kind.
-export function MetricChart({ title, rows, valueKey, kind = "line" }) {
+export function MetricChart({
+  title,
+  rows,
+  valueKey,
+  kind = "line",
+  labelKey = "ts",
+  labelFormatter = formatAxisDate,
+}) {
   const values = rows.map((row) => {
     const value = row[valueKey];
     return {
-      label: row.ts ?? row.fecha,
+      label: row[labelKey] ?? row.ts ?? row.fecha,
       value: value === null || value === undefined || value === "" ? null : Number(value),
     };
   });
   const measured = values.filter((item) => Number.isFinite(item.value));
   const width = 800;
   const height = 280;
-  const padding = { top: 20, right: 24, bottom: 44, left: 54 };
+  const padding = { top: 20, right: 24, bottom: 44, left: 76 };
   const chartWidth = width - padding.left - padding.right;
   const chartHeight = height - padding.top - padding.bottom;
   const minValue = kind === "bar" ? 0 : Math.min(0, ...measured.map((item) => item.value));
@@ -149,7 +156,12 @@ export function MetricChart({ title, rows, valueKey, kind = "line" }) {
     if (!Number.isFinite(item.value)) return `${path} `;
     return `${path}${path.endsWith(" ") || path === "" ? "M" : "L"}${x(index)},${y(item.value)} `;
   }, "").trim();
-  const labelIndexes = [...new Set([0, Math.floor((values.length - 1) / 2), values.length - 1])];
+  const labelIndexes = values
+    .map((_item, index) => index)
+    .filter((index) => index % 2 === 0);
+  if (values.length > 1 && labelIndexes.at(-1) !== values.length - 1) {
+    labelIndexes.push(values.length - 1);
+  }
 
   return (
     <section className={styles.chartCard} aria-label={title}>
@@ -172,7 +184,7 @@ export function MetricChart({ title, rows, valueKey, kind = "line" }) {
               return (
                 <g key={step}>
                   <line x1={padding.left} x2={width - padding.right} y1={gridY} y2={gridY} className={styles.gridLine} />
-                  <text x={padding.left - 10} y={gridY + 4} textAnchor="end" className={styles.axisLabel}>
+                  <text x={padding.left - 12} y={gridY + 4} textAnchor="end" className={styles.axisLabel}>
                     {Number(gridValue.toFixed(2))}
                   </text>
                 </g>
@@ -201,7 +213,7 @@ export function MetricChart({ title, rows, valueKey, kind = "line" }) {
                 textAnchor="middle"
                 className={styles.axisLabel}
               >
-                {formatAxisDate(values[index].label)}
+                {labelFormatter(values[index].label)}
               </text>
             ))}
           </svg>
