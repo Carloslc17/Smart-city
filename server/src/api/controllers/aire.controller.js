@@ -1,7 +1,10 @@
 import * as aireService from '../../service/aire.service.js';
 import { getSearchOptions, getString, getOptionalInteger } from '../utils/search.utils.js';
 
-// Filtros de calidad del aire: estacion, magnitud e id de magnitud
+/* -----------------------
+/ Calidad del aire
+--------------------------*/
+
 export const getCalidadAire = async (req, res) => {
     const options = getSearchOptions(req.query);
     options.filters.estacion_id = getString(req.query, 'estacion_id');

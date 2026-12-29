@@ -2,7 +2,10 @@ import * as accidentesService from '../../service/accidentes.service.js';
 import { getSearchOptions, getString, getOptionalInteger, getDate } from '../utils/search.utils.js';
 import AppError from '../../utils/AppError.js';
 
-// Filtros accidentes: distrito, codigo distrito, tipo de accidente y gravedad maxima
+/* -----------------------
+/ Accidentes
+--------------------------*/
+
 export const getAccidentes = async (req, res) => {
     const options = getSearchOptions(req.query);
     options.filters.distrito = getString(req.query, 'distrito');

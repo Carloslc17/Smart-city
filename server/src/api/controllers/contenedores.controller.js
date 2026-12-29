@@ -1,7 +1,10 @@
 import * as contenedoresService from '../../service/contenedores.service.js';
 import { getInteger, getString } from '../utils/search.utils.js';
 
-// Convierte los filtros del dashboard al formato usado por el servicio.
+/* -----------------------
+/ Contenedores
+--------------------------*/
+
 function parseContenedoresFilters(query) {
     return {
         tipo: getString(query, 'tipo'),
@@ -9,10 +12,6 @@ function parseContenedoresFilters(query) {
         calle: getString(query, 'calle'),
     };
 }
-
-/* -----------------------
-/ Contenedores
---------------------------*/
 
 export const getContenedores = async (req, res) => {
     const filters = parseContenedoresFilters(req.query);

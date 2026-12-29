@@ -1,6 +1,10 @@
 import AppError from '../../utils/AppError.js';
 import * as censoService from '../../service/censo.service.js';
 
+/* -----------------------
+/ Censo
+--------------------------*/
+
 const DEFAULT_LIMIT = 50;
 const MAX_LIMIT = 100;
 const MAX_PAGE = 1_000_000;

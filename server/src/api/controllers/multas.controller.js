@@ -1,6 +1,9 @@
 import * as multasService from '../../service/multas.service.js';
 import { getSearchOptions, getString } from '../utils/search.utils.js';
 
+/* -----------------------
+/ Multas
+--------------------------*/
 
 export const getMulta = async (req, res) => {
     const multa = await multasService.getById(req.params.id);
@@ -10,7 +13,6 @@ export const getMulta = async (req, res) => {
     res.json(multa);
 };
 
-// Filtros multas: fecha de denuncia y calificacion/gravedad
 export const getMultas = async (req, res) => {
     const options = getSearchOptions(req.query);
     options.filters.calificacion = getString(req.query, 'calificacion');

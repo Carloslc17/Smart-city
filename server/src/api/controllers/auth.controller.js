@@ -1,5 +1,9 @@
 import * as authService from '../../service/auth.service.js';
 
+/* -----------------------
+/ Autenticacion
+--------------------------*/
+
 function publicUser(user) {
     return {
         id: user._id.toString(),

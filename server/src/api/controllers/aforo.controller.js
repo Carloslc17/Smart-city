@@ -1,7 +1,10 @@
 import * as aforosService from '../../service/aforos.service.js';
 import { getSearchOptions, getString } from '../utils/search.utils.js';
 
-// Filtros de aforo: estacion y modo de conteo (personas o bicicletas)
+/* -----------------------
+/ Aforos
+--------------------------*/
+
 export const getAforos = async (req, res) => {
     const options = getSearchOptions(req.query);
     options.filters.estacion_id = getString(req.query, 'estacion_id');
