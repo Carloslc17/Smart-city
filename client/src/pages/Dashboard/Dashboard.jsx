@@ -1,78 +1,87 @@
 import { Link } from "react-router-dom";
 import styles from "./Dashboard.module.css";
 
-const areas = [
+const categories = [
   {
-    title: "Tráfico",
-    description: "Consulta mediciones de intensidad y velocidad por punto y periodo.",
-    path: "/trafico",
-    label: "Abrir tráfico",
+    title: "Movilidad",
+    description: "Datos de movilidad urbana y transporte.",
+    accent: "mobility",
+    links: [
+      { title: "Tráfico", path: "/trafico", detail: "Intensidad y velocidad" },
+      { title: "Aforos", path: "/aforos", detail: "Conteo por hora" },
+      { title: "Patinetes", path: "/patinetes", detail: "Disponibilidad" },
+    ],
   },
   {
-    title: "Calidad del aire",
-    description: "Explora registros horarios por estación y magnitud.",
-    path: "/aire",
-    label: "Abrir calidad del aire",
+    title: "Medio Ambiente",
+    description: "Información ambiental de la ciudad.",
+    accent: "environment",
+    links: [
+      { title: "Calidad del aire", path: "/aire", detail: "Estaciones y magnitudes" },
+      { title: "Contenedores", path: "/containers", detail: "Ubicación y capacidad" },
+    ],
   },
   {
-    title: "Seguridad vial",
-    description: "Revisa los accidentes registrados y su distribución diaria.",
-    path: "/seguridad-vial",
-    label: "Abrir seguridad vial",
+    title: "Seguridad",
+    description: "Incidencias y seguridad vial.",
+    accent: "security",
+    links: [
+      { title: "Seguridad vial", path: "/seguridad-vial", detail: "Accidentes registrados" },
+      { title: "Multas", path: "/multas", detail: "Denuncias y calificaciones" },
+      { title: "Mapa de calor", path: "/mapa/accidentes", detail: "Distribución de accidentes" },
+    ],
   },
   {
-    title: "Multas",
-    description: "Consulta las multas por fecha de denuncia y calificación.",
-    path: "/multas",
-    label: "Abrir multas",
+    title: "Población",
+    description: "Información demográfica municipal.",
+    accent: "population",
+    links: [
+      { title: "Censo", path: "/censo", detail: "Datos de población" },
+    ],
   },
   {
-    title: "Patinetes",
-    description: "Consulta el total de patinetes disponibles por proveedor.",
-    path: "/patinetes",
-    label: "Abrir patinetes",
-  },
-  {
-    title: "Aforos",
-    description: "Consulta el conteo medio de personas y bicicletas por hora.",
-    path: "/aforos",
-    label: "Abrir aforos",
+    title: "Mapa",
+    description: "Mapa de la ciudad.",
+    accent: "map",
+    links: [
+      { title: "Mapa de Madrid", path: "/mapa", detail: "Explorar la ciudad" },
+    ],
   },
 ];
-
-const areas2 = [
-  {
-    title: "Contenedores",
-    description: "Consulta la ubicación y numero de los contenedores de residuos.",
-    path: "/containers",
-    label: "Abrir contenedores",
-  }
-]
 
 export default function Dashboard() {
   return (
     <section className={styles.home}>
-      <p className="eyebrow">Panel de ciudad</p>
-      <h2 className={styles.title}>Resumen urbano</h2>
-      <p>Elige un área para consultar sus datos y aplicar filtros.</p>
-      <div className={styles.cards}>
-        {areas.map((area) => (
-          <article className={styles.card} key={area.path}>
-            <span className={styles.cardAccent} aria-hidden="true" />
-            <h3>{area.title}</h3>
-            <p>{area.description}</p>
-            <Link to={area.path}>{area.label} <span aria-hidden="true">→</span></Link>
-          </article>
-        ))}
-        <Link className={styles.mapLink} to="/mapa">
-          Mapa de Madrid <span aria-hidden="true">→</span>
-        </Link>
-        {areas2.map((area) => (
-          <article className={styles.card} key={area.path}>
-            <span className={styles.cardAccent} aria-hidden="true" />
-            <h3>{area.title}</h3>
-            <p>{area.description}</p>
-            <Link to={area.path}>{area.label} <span aria-hidden="true">→</span></Link>
+      <div className={styles.heading}>
+        <div>
+          <p className="eyebrow">Panel de ciudad</p>
+          <h2>Resumen urbano</h2>
+          <p className={styles.subtitle}>Selecciona una categoría para consultar los datos de la ciudad.</p>
+        </div>
+
+      </div>
+
+      <div className={styles.categories}>
+        {categories.map((category) => (
+          <article className={`${styles.category} ${styles[category.accent]}`} key={category.title}>
+            <header className={styles.categoryHeader}>
+              <div>
+                <h3>{category.title}</h3>
+                <p>{category.description}</p>
+              </div>
+              <span className={styles.categoryMark} aria-hidden="true" />
+            </header>
+            <div className={styles.links}>
+              {category.links.map((link) => (
+                <Link className={styles.linkCard} to={link.path} key={link.path}>
+                  <span>
+                    <strong>{link.title}</strong>
+                    <small>{link.detail}</small>
+                  </span>
+                  <b aria-hidden="true">→</b>
+                </Link>
+              ))}
+            </div>
           </article>
         ))}
       </div>
