@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import {
     getContenedores, getContenedor, getContenedoresSummary, getContenedoresFilters, addContenedor, updateContenedor, removeContenedor,
-} from '../controllers/recursos.controller.js';
+} from '../controllers/contenedores.controller.js';
 
 const router = Router();
 

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getDistritos, getDistrito } from '../controllers/recursos.controller.js';
+import { getDistritos, getDistrito } from '../controllers/distritos.controller.js';
 
 const router = Router();
 

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getTrafico } from '../controllers/datosUrbanos.controller.js';
+import { getTrafico } from '../controllers/trafico.controller.js';
 
 const router = Router();
 
