@@ -134,6 +134,13 @@ export const getAforos = async (req, res) => {
     res.json(await aforosService.buscar(options.filters, options.page, options.limit));
 };
 
+export const getAforosPorHora = async (req, res) => {
+    const options = getSearchOptions(req.query);
+    options.filters.estacion_id = getString(req.query, 'estacion_id');
+    options.filters.modo = getString(req.query, 'modo');
+    res.json(await aforosService.buscarPromedioPorHora(options.filters));
+};
+
 export const getMulta = async (req, res) => {
     const multa = await multasService.getById(req.params.id);
     if (!multa) {
