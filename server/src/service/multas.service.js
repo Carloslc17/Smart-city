@@ -1,8 +1,13 @@
 import Multa from '../models/Multa.js';
 import { consultarPagina } from './paginacion.js';
 
+/** Obtiene una multa por identificador. */
 export const getById = (id) => Multa.findById(id).lean();
 
+/**
+ * Busca multas según fecha de denuncia y calificación.
+ * Filtros por fecha (desde-hasta) y calificacion.
+ */
 export function buscar(filters, page, limit) {
     const filtro = {};
 

@@ -1,5 +1,9 @@
 import Patinete from '../models/Patinete.js';
 
+/**
+ * Obtiene el total de patinetes por proveedor.
+ * Desagrupa proveedores, suma sus cantidades y ordena el resultado por volumen.
+ */
 export async function getTotalsByProvider() {
     return Patinete.aggregate([
         { $unwind: '$proveedores' },

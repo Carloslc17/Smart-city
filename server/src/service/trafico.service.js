@@ -1,6 +1,10 @@
 import TraficoRegistro from '../models/TraficoRegistro.js';
 import { consultarPagina } from './paginacion.js';
 
+/**
+ * Busca registros de tráfico según fecha, elemento e identificador.
+ * Construye el filtro MongoDB y devuelve una página paginada.
+ */
 export function buscar(filters, page, limit) {
     const filtro = {};
 

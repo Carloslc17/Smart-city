@@ -1,16 +1,19 @@
 import User from '../models/User.js';
 import AppError from '../utils/AppError.js';
 
-// Buscar usuario por id
+/** Obtiene un usuario por identificador. */
 export const findById = (id) => User.findById(id);
 
-// Buscar usuario por nombre de usuario
+/** Busca un usuario por nombre de usuario. */
 export const findByUsername = (username) => User.findOne({ username });
 
-// Buscar usuario por email
+/** Busca un usuario por email. */
 export const findByEmail = (email) => User.findOne({ email });
 
-// Crear usuario. Validar existencia.
+/**
+ * Crea un usuario y traduce errores de base de datos.
+ * Convierte duplicados y errores de validación en errores de aplicación controlados.
+ */
 export const createUser = async (userData) => {
     try {
         const user = new User(userData);
@@ -27,5 +30,5 @@ export const createUser = async (userData) => {
     }
 };
 
-// Comprobar existencia del email
+/** Comprueba si existe un usuario registrado con el email indicado. */
 export const existsByEmail = async (email) => Boolean(await User.exists({ email }));

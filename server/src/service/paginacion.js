@@ -1,5 +1,8 @@
+/**
+ * Ejecuta una consulta paginada reutilizable.
+ * Consulta registros y total en paralelo y usa un elemento adicional para detectar otra página.
+ */
 export async function consultarPagina(Model, filtro, orden, page, limit) {
-    // Consulta la página y el total a la vez; limit + 1 permite saber si hay más páginas.
     const [registros, total] = await Promise.all([
         Model.find(filtro)
             .sort(orden)
@@ -9,7 +12,6 @@ export async function consultarPagina(Model, filtro, orden, page, limit) {
         Model.countDocuments(filtro),
     ]);
 
-    // Elimina el registro extra usado solo para detectar una página siguiente.
     const hasMore = registros.length > limit;
     if (hasMore) registros.pop();
 

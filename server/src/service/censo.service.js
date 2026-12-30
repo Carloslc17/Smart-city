@@ -1,7 +1,10 @@
 import Censo from '../models/Censo.js';
 
+/**
+ * Obtiene datos censales agregados por fecha, distrito y barrio.
+ * Suma poblaciones por sección y devuelve paginación manual.
+ */
 export const getAll = async (page, limit, filters) => {
-    // Suma las secciones de cada barrio y conserva la fecha de extracción.
     const match = {};
     if (filters.fecha) {
         const nextDay = new Date(filters.fecha);
@@ -12,8 +15,8 @@ export const getAll = async (page, limit, filters) => {
         match.distrito_cod = filters.distrito_cod;
     }
 
-    const rows = await Censo.aggregate([
-        ...(Object.keys(match).length > 0 ? [{ $match: match }] : []),
+    // Agregacion para sumar poblaciones por seccion y devolver datos por fecha, distrito y barrio
+    const rows = await Censo.aggregate([ ...(Object.keys(match).length > 0 ? [{ $match: match }] : [] ),
         {
             $group: {
                 _id: {
@@ -26,9 +29,7 @@ export const getAll = async (page, limit, filters) => {
                 total: { $sum: '$total' },
             },
         },
-        ...(filters.poblacion_min !== undefined
-            ? [{ $match: { total: { $gte: filters.poblacion_min } } }]
-            : []),
+        ...(filters.poblacion_min !== undefined ? [{ $match: { total: { $gte: filters.poblacion_min } } }]: []),
         {
             $project: {
                 _id: {
@@ -62,4 +63,5 @@ export const getAll = async (page, limit, filters) => {
     };
 };
 
+/** Obtiene un registro censal por identificador. */
 export const getById = (id) => Censo.findById(id).lean();
