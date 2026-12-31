@@ -23,6 +23,9 @@ function typeSummary(row) {
   return types.length > 0 ? types.join(", ") : "Sin dato";
 }
 
+/** 
+ * Componente para mostrar tabla de ubicaciones de contenedores. Muestra distrito, direccion, cantidad de contenedores y tipos presentes.
+ */
 export default function ContainersTable({
   rows,
   pagination,

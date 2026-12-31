@@ -1,5 +1,8 @@
 import styles from "./containers.module.css";
 
+/**
+ * Componente para mostrar filtros de contenedores. 
+ */
 export default function ContainerFilters({
   filters,
   options,

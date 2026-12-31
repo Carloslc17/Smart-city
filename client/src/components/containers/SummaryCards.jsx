@@ -1,5 +1,8 @@
 import styles from "./containers.module.css";
 
+/**
+ * Componente para mostrar resumen de ubicaciones y contenedores. 
+ */
 export default function SummaryCards({ summary, loading, error }) {
   if (loading) return <p className={styles.status} role="status">Cargando resumen…</p>;
   if (error) return <p className={styles.error} role="alert">{error}</p>;

@@ -11,6 +11,9 @@ function formatAddress(detail) {
     .join(" ");
 }
 
+/**
+ * Componente para mostrar detalles de ubicaciones de contenedores. Muestra direccion y lista de contenedores.
+ */
 export default function ContainerDetail({
   detail,
   loading,
