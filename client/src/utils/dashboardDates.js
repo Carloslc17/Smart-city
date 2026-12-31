@@ -9,6 +9,7 @@ export function toUtcDateFilters(from, to) {
   return filters;
 }
 
+// Convierte los limites UTC en fechas para mostrar en el formulario.
 export function formatDateTime(value) {
   if (!value) return "—";
   const date = new Date(value);

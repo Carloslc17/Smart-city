@@ -3,6 +3,12 @@ import Button from "../Button/Button";
 import FormField from "../FormField/FormField";
 import styles from "./UrbanDashboard.module.css";
 
+/**
+ * Componente para mostrar campos de rango de fechas.
+ * - from: Fecha inicial
+ * - to: Fecha final
+ * 
+ */
 export function DateRangeFields({ from, to, onChange }) {
   return (
     <div className={styles.dateFields}>
@@ -22,7 +28,11 @@ export function DateRangeFields({ from, to, onChange }) {
   );
 }
 
-// El panel de filtros es un formulario que delega la consulta al componente padre.
+/**
+ * Componente para mostrar el panel de filtros.
+ * - from: Fecha inicial
+ * - to: Fecha final
+ */
 export function FiltersPanel({ from, to, onDateChange, onApply, onClear, children }) {
   const [dateError, setDateError] = useState("");
 
@@ -58,7 +68,9 @@ export function FiltersPanel({ from, to, onDateChange, onApply, onClear, childre
   );
 }
 
-// Estado de la peticion. Muestra un mensaje de carga, de error o de ausencia de resultados.
+/**
+ * Componente para mostrar el estado de la consulta de datos
+ */
 export function RequestStatus({ loading, error, hasRows, onRetry }) {
   if (loading) return <p className={styles.status} role="status">Cargando datos…</p>;
   if (error) {
@@ -73,7 +85,11 @@ export function RequestStatus({ loading, error, hasRows, onRetry }) {
   return null;
 }
 
-// La página indica, mediante column.render, qué valor de cada registro va en cada celda.
+/**
+ * Componente para mostrar una tabla de resultados.
+ * - columns: Array de columnas
+ * - rows: Array de filas
+ */
 export function ResultsTable({ columns, rows, loading, error }) {
   if (loading || error || rows.length === 0) return null;
 
@@ -97,7 +113,10 @@ export function ResultsTable({ columns, rows, loading, error }) {
   );
 }
 
-// Paginacion de resultados.
+/**
+ * Componente para mostrar la paginación de resultados.
+ * - pagination: Objeto con información de paginación
+ */
 export function Pagination({ pagination, loading, onPageChange }) {
   if (!pagination) return null;
 
@@ -122,8 +141,9 @@ export function Pagination({ pagination, loading, onPageChange }) {
   );
 }
 
-// Grafico de para visualizar datos de accidentalidad, trafico o aire. 
-// Muestra un gráfico de líneas o de barras según el parámetro kind.
+/**
+ * Componente para mostrar un gráfico de métricas.
+ */
 export function MetricChart({
   title,
   rows,

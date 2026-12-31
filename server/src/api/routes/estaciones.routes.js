@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getEstaciones, getEstacion } from '../controllers/recursos.controller.js';
+import { getEstaciones, getEstacion } from '../controllers/estaciones.controller.js';
 
 const router = Router();
 

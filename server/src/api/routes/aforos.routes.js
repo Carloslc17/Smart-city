@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getAforos, getAforosPorHora } from '../controllers/datosUrbanos.controller.js';
+import { getAforos, getAforosPorHora } from '../controllers/aforo.controller.js';
 
 const router = Router();
 

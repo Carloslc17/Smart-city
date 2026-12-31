@@ -1,10 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  getContainerDetail,
-  getContainerFilters,
-  getContainers,
-  getContainersSummary,
-} from "../api/containers.api";
+import { getContainerDetail, getContainerFilters, getContainers, getContainersSummary } from "../api/containers.api";
 import { getErrorMessage } from "../utils/errors";
 
 const PAGE_SIZE = 20;

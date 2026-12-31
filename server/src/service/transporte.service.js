@@ -1,5 +1,9 @@
 import PuntoTransporte from '../models/PuntoTransporte.js';
 
+/**
+ * Obtiene puntos de transporte con filtros opcionales.
+ * Filtra por modo y por coordenadas dentro de un cuadro delimitador.
+ */
 export function getAll({ modo, bounds, limit } = {}) {
     const filter = {};
     if (modo) filter.modo = modo;
@@ -13,4 +17,6 @@ export function getAll({ modo, bounds, limit } = {}) {
     if (limit !== undefined) query.limit(limit);
     return query;
 }
+
+/** Obtiene un punto de transporte por identificador. */
 export const getById = (id) => PuntoTransporte.findById(id).lean();

@@ -2,7 +2,10 @@ import AppError from '../utils/AppError.js';
 import { signToken, verifyToken } from '../utils/token.js';
 import * as userService from './user.service.js';
 
-// Validar credenciales. Comprobar formato correcto de usuario y contrasena.
+/**
+ * Valida los datos básicos de autenticación.
+ * Comprueba el objeto recibido y los campos obligatorios de usuario y contraseña.
+ */
 function validateCredentials(credentials, includeEmail = false) {
     if (!credentials || typeof credentials !== 'object' || Array.isArray(credentials)) {
         throw new AppError('Debes enviar los datos de autenticacion', 400);
@@ -23,7 +26,10 @@ function validateCredentials(credentials, includeEmail = false) {
     }
 }
 
-// Registrar usuario
+/**
+ * Registra un usuario y genera su token.
+ * Normaliza los datos, comprueba duplicados, crea el usuario y firma el token.
+ */
 export async function register(credentials = {}) {
     validateCredentials(credentials, true);
     let { username, email, password } = credentials;
@@ -46,17 +52,19 @@ export async function register(credentials = {}) {
     return { user, token };
 }
 
-// Iniciar sesion
+/**
+ * Autentica un usuario por email o nombre de usuario.
+ * Comprueba la contraseña y devuelve el usuario junto con su token.
+ */
 export async function login(credentials = {}) {
     if (!credentials || typeof credentials !== 'object' || Array.isArray(credentials)) {
         throw new AppError('Debes enviar los datos de autenticacion', 400);
     }
 
     const { username, email, password } = credentials;
-    const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : ''; // Comprobar si el email es string y convertirlo a minusculas
-    const normalizedUsername = typeof username === 'string' ? username.trim() : ''; // Comprobar si username es string y eliminar espacios en blanco
+    const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    const normalizedUsername = typeof username === 'string' ? username.trim() : '';
 
-    // Comprobar existencia de email/username y que la contraseña sea un string no vacio
     if ((!normalizedEmail && !normalizedUsername) || typeof password !== 'string' || !password) {
         throw new AppError('Debes indicar un email o nombre de usuario y una contrasena', 400);
     }
@@ -71,7 +79,10 @@ export async function login(credentials = {}) {
     return { user, token };
 }
 
-// Verificar token
+/**
+ * Verifica un token de autenticación.
+ * Valida su firma y comprueba que el usuario asociado siga existiendo.
+ */
 export async function verify(token) {
     let decoded;
     try {

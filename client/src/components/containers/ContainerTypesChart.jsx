@@ -9,6 +9,9 @@ import {
 } from "recharts";
 import styles from "./containers.module.css";
 
+/**
+ * Componente para mostrar gráfico de barras con tipos de contenedores y sus cantidades.
+ */
 export default function ContainerTypesChart({ types, loading, error }) {
   if (loading) return <p className={styles.status} role="status">Cargando gráfico de tipos…</p>;
   if (error) return <p className={styles.error} role="alert">{error}</p>;

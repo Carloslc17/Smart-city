@@ -1,6 +1,9 @@
 import AireHorario from '../models/AireHorario.js';
 import { consultarPagina } from './paginacion.js';
 
+/**
+ * Busca mediciones de calidad del aire según fecha, estación y magnitud.
+ */
 export function buscar(filters, page, limit) {
     const filtro = {};
 

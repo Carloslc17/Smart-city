@@ -56,6 +56,10 @@ function NavigationIcon({ name }) {
   );
 }
 
+/**
+ * Barra de navegacion lateral y cabecera de la aplicación.
+ * Contienen enlaces a las diferentes secciones de la aplicación.
+ */
 export default function AppLayout() {
   const { user, logout } = useAuth();
   const location = useLocation();

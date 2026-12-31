@@ -1,6 +1,10 @@
 import Accidente from '../models/Accidente.js';
 import { consultarPagina } from './paginacion.js';
 
+/**
+ * Obtiene coordenadas válidas para el mapa de calor.
+ * Consulta accidentes en el intervalo indicado y convierte sus puntos geográficos a [latitud, longitud].
+ */
 export async function buscarPuntosCalor(desde, hasta) {
     const accidentes = await Accidente.find({
         fecha: { $gte: desde, $lte: hasta },
@@ -17,6 +21,10 @@ export async function buscarPuntosCalor(desde, hasta) {
     });
 }
 
+/**
+ * Busca accidentes aplicando filtros de fecha y datos del accidente.
+ * Devuelve una página paginada mediante la consulta compartida.
+ */
 export function buscar(filters, page, limit) {
     const filtro = {};
 

@@ -2,20 +2,24 @@ import Contenedor from '../models/Contenedor.js';
 import Distrito from '../models/Distrito.js';
 import { consultarPagina } from './paginacion.js';
 
-// Escapa caracteres especiales para buscar texto literal dentro de una expresión regular.
+/**
+ * Escapa caracteres especiales de una expresión regular.
+ */
 function escapeRegex(value) {
     return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-// Construye el filtro de MongoDB únicamente con los parámetros presentes.
+/**
+ * Construye el filtro de contenedores a partir de los parámetros presentes.
+ * Resuelve nombres de distrito y convierte texto en búsquedas parciales.
+ * Filtros por tipo, distrito y calle.
+ */
 async function buildFilter(filters = {}) {
     const filtro = {};
 
-    // Filtrar por tipo
     if (filters.tipo) {
         filtro['contenedores.tipo'] = filters.tipo;
     }
-    // Resolver el nombre de distrito a sus códigos para filtrar contenedores.
     if (filters.distrito) {
         const distritos = await Distrito.find({
             nombre: new RegExp(escapeRegex(filters.distrito), 'i'),
@@ -24,7 +28,6 @@ async function buildFilter(filters = {}) {
             .lean();
         filtro.distrito_cod = { $in: distritos.map(({ _id }) => _id) };
     }
-    // Filtrar por calle
     if (filters.calle) {
         filtro['via.nombre'] = new RegExp(escapeRegex(filters.calle), 'i');
     }
@@ -32,6 +35,10 @@ async function buildFilter(filters = {}) {
     return filtro;
 }
 
+/**
+ * Añade el nombre legible del distrito a cada resultado.
+ * Consulta los códigos presentes en la página y los convierte en nombres.
+ */
 async function addDistrictNames(result) {
     const codes = [...new Set(
         result.data
@@ -55,6 +62,10 @@ async function addDistrictNames(result) {
     };
 }
 
+/**
+ * Obtiene contenedores paginados con sus filtros.
+ * Aplica el filtro construido y enriquece el resultado con nombres de distrito.
+ */
 export async function getAll(filters, page, limit) {
     const result = await consultarPagina(
         Contenedor,
@@ -66,12 +77,22 @@ export async function getAll(filters, page, limit) {
     return addDistrictNames(result);
 }
 
+/** Obtiene un contenedor por identificador. */
 export const getById = (id) => Contenedor.findById(id).lean();
+
+/** Crea un contenedor nuevo. */
 export const add = (contenedor) => Contenedor.create(contenedor);
+
+/** Actualiza un contenedor y devuelve su versión final. */
 export const update = (id, contenedor) => Contenedor.findByIdAndUpdate(id, contenedor, { new: true }).lean();
+
+/** Elimina un contenedor por identificador. */
 export const remove = (id) => Contenedor.findByIdAndDelete(id).lean();
 
-// Aplicar filtros y devolver resumen de cantidad de ubicaciones, contenedores y tipos.
+/**
+ * Obtiene un resumen agregado de contenedores.
+ * Cuenta ubicaciones y contenedores, y agrupa cantidades por tipo.
+ */
 export async function getSummary(filters) {
     const cantidad = {
         $convert: {
@@ -122,7 +143,10 @@ export async function getSummary(filters) {
     };
 }
 
-// Devuelve los valores distintos de tipo de contenedor.
+/**
+ * Obtiene las opciones disponibles para filtrar contenedores.
+ * Devuelve los tipos distintos ordenados alfabéticamente.
+ */
 export async function getFilterOptions() {
     const tipos = await Contenedor.distinct('contenedores.tipo');
 

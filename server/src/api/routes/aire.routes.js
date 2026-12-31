@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getCalidadAire } from '../controllers/datosUrbanos.controller.js';
+import { getCalidadAire } from '../controllers/aire.controller.js';
 
 const router = Router();
 
