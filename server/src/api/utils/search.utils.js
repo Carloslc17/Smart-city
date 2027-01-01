@@ -4,6 +4,27 @@ export const DEFAULT_LIMIT = 50;
 export const MAX_LIMIT = 100;
 export const MAX_PAGE = 1_000_000;
 
+// Seleccionar campos de un objeto para insertar correctamente el documento en la base de datos
+export function pick(body, fields) {
+    return Object.fromEntries(
+        fields
+            .filter((field) => body[field] !== undefined)
+            .map((field) => [field, body[field]]),
+    );
+}
+
+// Objeto JSON invalido o campos obligatorios faltantes
+export function requireFields(body, fields) {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+        throw new AppError('Debes enviar un objeto JSON valido', 400);
+    }
+
+    const missing = fields.filter((field) => body[field] === undefined || body[field] === null);
+    if (missing.length > 0) {
+        throw new AppError(`Faltan campos obligatorios: ${missing.join(', ')}`, 400);
+    }
+}
+
 export function getString(query, name) {
     const value = query[name];
     if (value === undefined) return undefined;

@@ -87,3 +87,7 @@ export async function buscarPromedioPorHora(filters) {
         },
     ]);
 }
+
+export function add(datos) {
+    return AforoRegistro.create(datos);
+}
