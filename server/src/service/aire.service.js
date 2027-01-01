@@ -31,3 +31,8 @@ export function buscar(filters, page, limit) {
 
     return consultarPagina(AireHorario, filtro, { ts: 1, _id: 1 }, page, limit);
 }
+
+
+export function add(datos) {
+    return AireHorario.create(datos);
+}

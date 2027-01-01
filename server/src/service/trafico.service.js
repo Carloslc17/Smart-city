@@ -30,3 +30,7 @@ export function buscar(filters, page, limit) {
     
     return consultarPagina(TraficoRegistro, filtro, { ts: 1, _id: 1 }, page, limit);
 }
+
+export function add(datos) {
+    return TraficoRegistro.create(datos);
+}
