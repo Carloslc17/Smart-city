@@ -1,4 +1,5 @@
 import * as authService from '../../service/auth.service.js';
+import { env } from '../../config/env.js';
 
 /* -----------------------
 / Autenticacion
@@ -19,6 +20,8 @@ export const register = async (req, res) => {
         message: 'Usuario registrado correctamente',
         user: publicUser(user),
         token,
+        tokenType: 'Bearer',
+        expiresIn: env.jwtExpiresIn,
     });
 };
 
@@ -28,6 +31,8 @@ export const login = async (req, res) => {
         message: 'Inicio de sesión correcto',
         user: publicUser(user),
         token,
+        tokenType: 'Bearer',
+        expiresIn: env.jwtExpiresIn,
     });
 };
 

@@ -5,6 +5,10 @@ export function validateEnv() {
   if (missing.length > 0) {
     throw new Error(`Faltan variables de entorno obligatorias: ${missing.join(', ')}`);
   }
+
+  if (Buffer.byteLength(process.env.JWT_SECRET, 'utf8') < 32) {
+    throw new Error('JWT_SECRET debe tener al menos 32 bytes');
+  }
 }
 
 export const env = {
@@ -14,4 +18,7 @@ export const env = {
   clientUrl: process.env.CLIENT_URL ?? 'http://localhost:5173',
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '1d',
+  jwtAlgorithm: 'HS256',
+  jwtIssuer: process.env.JWT_ISSUER ?? 'smart-city-api',
+  jwtAudience: process.env.JWT_AUDIENCE ?? 'smart-city-client',
 };

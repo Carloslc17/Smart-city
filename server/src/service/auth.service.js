@@ -91,6 +91,10 @@ export async function verify(token) {
         throw new AppError('Token invalido o caducado', 401);
     }
 
+    if (!decoded.sub || !/^[a-f\d]{24}$/i.test(decoded.sub)) {
+        throw new AppError('Token invalido', 401);
+    }
+
     const user = await userService.findById(decoded.sub);
     if (!user) {
         throw new AppError('La sesión ya no es valida', 401);
